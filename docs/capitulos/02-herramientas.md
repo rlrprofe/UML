@@ -1,6 +1,10 @@
 # 2. Herramientas CASE
 
+En este capítulo aprenderás a crear, editar y conservar diagramas UML utilizando herramientas que podrás emplear también en tus proyectos Java. No necesitas dominar todavía la notación de clases: el primer objetivo es familiarizarte con el entorno de trabajo y distinguir el modelo de la herramienta que permite representarlo.
+
 ## 2.1. Qué es una herramienta CASE
+
+Por ejemplo, al diseñar una aplicación de alquiler, podemos dibujar `Coche` y `Conductor` antes de programarlos. Una herramienta de diagramación permite modificar el dibujo; una herramienta de modelado puede además reconocer que la misma clase aparece en varios diagramas. Esta diferencia resulta importante cuando el proyecto crece.
 
 **CASE** son las siglas de *Computer-Aided Software Engineering*: ingeniería del software asistida por ordenador. Una **herramienta CASE** es cualquier programa que ayuda a realizar alguna tarea del desarrollo de software: analizar, diseñar, generar código, probar o documentar.
 
@@ -20,7 +24,9 @@ No todas las herramientas ofrecen todo: unas son simples **programas de dibujo**
 
 ## 2.2. Cómo elegir una herramienta
 
-No existe «la mejor»: depende de para qué la vayas a usar. Estos son los criterios más habituales:
+Para una primera práctica, prioriza que puedas representar correctamente la notación y conservar el archivo editable. No es necesario instalar una herramienta compleja si solo vas a explicar unas pocas clases.
+
+La elección depende de las necesidades del proyecto y del objetivo del diagrama. Estos son los criterios más habituales:
 
 - **Coste y licencia**: ¿es gratuita? ¿también para docentes y para uso profesional?
 - **Plataforma**: ¿funciona en tu sistema operativo? ¿en el navegador?
@@ -30,6 +36,8 @@ No existe «la mejor»: depende de para qué la vayas a usar. Estos son los crit
 - **Curva de aprendizaje**: ¿cuánto tarda alguien en producir su primer diagrama?
 
 ## 2.3. Las herramientas del curso
+
+Ambas herramientas representan el mismo modelo. Si dibujas una clase con draw.io y después con PlantUML, deben coincidir sus nombres, atributos, operaciones y relaciones, aunque su distribución visual sea distinta.
 
 En este curso trabajaremos con dos herramientas que se complementan, y veremos otras para generar código.
 
@@ -49,6 +57,8 @@ En este curso trabajaremos con dos herramientas que se complementan, y veremos o
     Hablando con rigor, draw.io y PlantUML son herramientas de **diagramación**: dibujan UML, pero no mantienen un repositorio de modelo ni sincronizan con el código. Son perfectas para aprender y para el día a día. Las capacidades de generación de código e ingeniería inversa se estudian en el capítulo 10, donde se indica la herramienta con la que se practica.
 
 ## 2.4. draw.io
+
+El lienzo es la superficie de trabajo; las formas son los elementos gráficos y los conectores representan relaciones. Guarda el archivo editable en una carpeta del proyecto, por ejemplo `docs/uml/`, para poder corregirlo más adelante.
 
 [draw.io](https://www.drawio.com/) (también llamado *diagrams.net*) es un editor de diagramas gratuito. Se usa **en el navegador**, sin instalar nada, o como **aplicación de escritorio**.
 
@@ -74,9 +84,11 @@ En este curso trabajaremos con dos herramientas que se complementan, y veremos o
 !!! tip "Consejos"
     - Usa los **conectores** de la barra (no líneas sueltas) para que las flechas sigan a las cajas cuando las muevas.
     - Si borras una clase, revisa que no queden flechas colgando.
-    - Una carpeta por proyecto y un nombre por diagrama (`clases-alquiler.drawio`) te ahorrará muchos disgustos.
+    - Una carpeta por proyecto y un nombre por diagrama (`clases-alquiler.drawio`) facilita la organización y el mantenimiento.
 
 ## 2.5. PlantUML en Visual Studio Code
+
+Crea una carpeta de trabajo y ábrela con **Archivo → Abrir carpeta** en VS Code. El archivo `.puml` no es un archivo Java: no se compila con `javac`. La extensión interpreta su contenido y genera una representación gráfica.
 
 **PlantUML** es un lenguaje que describe diagramas UML **con texto**. Tú escribes qué elementos hay y cómo se relacionan, y la herramienta decide cómo dibujarlos. La extensión de VS Code [PlantUML (jebbs)](https://marketplace.visualstudio.com/items?itemName=jebbs.plantuml) añade a VS Code la vista previa y la exportación.
 
@@ -129,15 +141,17 @@ Irás aprendiendo cada flecha en los capítulos siguientes. A lo largo del curso
 ### Por qué merece la pena
 
 - El `.puml` es **texto**: lo guardas en el repositorio junto al código y con `git diff` ves exactamente qué cambió.
-- No pierdes tiempo colocando cajas ni alineando flechas.
+- La distribución automática reduce el trabajo manual de alineación.
 - Es fácil corregir y reutilizar: copiar y pegar un fragmento es más rápido que redibujar.
 
 La contrapartida: tienes que aprender su sintaxis, y no controlas al milímetro dónde queda cada caja.
 
 ## 2.6. Otras opciones: Mermaid y herramientas CASE completas
 
+Conviene distinguir el lenguaje UML, la sintaxis textual que utiliza cada herramienta y la imagen resultante. Mermaid y PlantUML no implementan necesariamente todos los elementos de la especificación UML de la misma manera.
+
 - **Mermaid** es otro lenguaje de diagramas basado en texto, muy parecido en espíritu a PlantUML. Los diagramas de este curso están escritos con él, y plataformas como GitHub lo muestran directamente en los archivos Markdown. Más información en [mermaid.js.org](https://mermaid.js.org/).
-- **Herramientas CASE completas.** Cuando se necesita generar código o hacer ingeniería inversa se suele recurrir a herramientas de modelado como **Astah UML**, **StarUML**, **Modelio** o **Papyrus** (un módulo de Eclipse). Cada una tiene su propia licencia, así que conviene comprobar las condiciones antes de elegirla: por ejemplo, Astah ofrece licencia gratuita a estudiantes con correo académico. Las veremos en el capítulo 10.
+- **Herramientas CASE completas.** Cuando se necesita generar código o hacer ingeniería inversa se suele recurrir a herramientas de modelado como **Astah UML**, **StarUML**, **Modelio** o **Papyrus** (un módulo de Eclipse). Cada una tiene su propia licencia, así que conviene comprobar las condiciones antes de elegirla: por ejemplo, Astah puede ofrecer licencias académicas sujetas a sus condiciones vigentes. Las veremos en el capítulo 10.
 
 ## Resumen del capítulo
 
@@ -205,3 +219,8 @@ La contrapartida: tienes que aprender su sintaxis, y no controlas al milímetro 
     ```
 
     Con un `.drawio` el mismo cambio aparecería como un bloque de XML difícil de leer. Esa es la ventaja de los diagramas en texto.
+
+**Actividad de consolidación.** Crea un diagrama de `Vehiculo` con un atributo privado `matricula : String` y una operación pública `getMatricula() : String`. Guarda el archivo editable y exporta una imagen. Explica cuál debes modificar si cambia el diseño.
+
+??? success "Solución"
+    El archivo `.drawio` o `.puml` es la fuente editable. La imagen exportada es una representación para consultar o incluir en documentación.

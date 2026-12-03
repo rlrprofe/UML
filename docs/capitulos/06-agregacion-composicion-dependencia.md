@@ -1,8 +1,12 @@
 # 6. Agregación, composición y dependencia
 
+En este capítulo aprenderás a distinguir relaciones estructurales y dependencias de uso. La elección de una relación debe partir de las reglas del problema, no únicamente de la forma del código Java. El mismo conjunto de clases puede dar lugar a modelos distintos si cambian los requisitos.
+
 En el capítulo 5 viste la asociación simple: «un alquiler conoce a su vehículo». Pero no todas las conexiones entre objetos son iguales. Una **flota** *está formada por* vehículos; un **alquiler** *incluye* unos extras que no tendrían sentido sin él; una **factura** *usa* un alquiler solo mientras se imprime. UML distingue estos matices con tres relaciones nuevas: la **agregación**, la **composición** y la **dependencia**. Saber elegir entre ellas es una de las cosas que más se preguntan al interpretar o construir un diagrama de clases.
 
 ## 6.1. Panorama: ¿qué relaciones hay?
+
+Una asociación representa un vínculo estructural; una dependencia indica que un elemento necesita a otro y puede verse afectado por sus cambios. Agregación y composición son formas de asociación. Las traducciones a Java son orientativas: UML no obliga a utilizar una implementación concreta.
 
 | Relación | Idea | Se lee | Línea |
 |---|---|---|---|
@@ -15,6 +19,8 @@ En el capítulo 5 viste la asociación simple: «un alquiler conoce a su vehícu
 Las tres primeras son relaciones **estructurales** (se convierten en **atributos**); la dependencia es **de uso** (aparece en **parámetros, variables locales o instanciaciones**, no en campos).
 
 ## 6.2. Agregación
+
+El rombo vacío expresa una agrupación compartida, cuya semántica precisa depende del dominio. La creación externa es una pista de implementación, no una condición de UML. Una asociación simple suele ser suficiente si la agrupación no añade información.
 
 La **agregación** es una relación **todo–parte** «débil»: un objeto (el **todo**) agrupa a otros (las **partes**), pero **las partes tienen vida propia**. Se dibuja con un **rombo vacío** en el extremo del todo.
 
@@ -69,13 +75,13 @@ Una `Flota` agrupa vehículos, pero los vehículos **existen antes** de meterse 
     Vehiculo focus = new Coche("5671BCD", "Ford", "Focus", "rojo", 130, 5);
     Flota flota = new Flota("Flota Centro");
     flota.incorporar(focus);
-    flota = null;       // la flota desaparece...
-    // ...pero «focus» sigue existiendo y puede entrar en otra flota
+    flota = null;       // esta variable deja de referenciar la flota
+    // focus sigue referenciando el vehículo y puede incorporarse a otra flota
     ```
 
 Pistas de que una relación es una **agregación**:
 
-- La parte **se crea fuera** del todo y se **recibe** (por un método o el constructor).
+- La parte **puede crearse fuera** del todo y **recibirse** (por un método o el constructor).
 - La parte **puede pertenecer a otro todo** o cambiar de uno a otro.
 - Si el todo **desaparece, las partes siguen existiendo**.
 - Se corresponde con un atributo (normalmente una **colección**) de objetos «prestados».
@@ -83,6 +89,8 @@ Pistas de que una relación es una **agregación**:
 Otros ejemplos: un **equipo** tiene **jugadores** (el jugador cambia de equipo); un **departamento** agrupa **profesores**; una **biblioteca** tiene **libros**; un **cine** tiene **películas** en cartelera.
 
 ## 6.3. Composición
+
+En este ejemplo, `Extra` representa el concepto contratado dentro del alquiler, no el dispositivo GPS físico que puede reutilizarse. En una composición, una parte pertenece como máximo a un compuesto a la vez; al eliminar el compuesto se eliminan sus partes todavía contenidas. Puede separarse una parte antes de esa eliminación si el modelo lo permite.
 
 La **composición** es una relación todo–parte «fuerte»: las partes **dependen del todo** y **no tienen sentido sin él**. Se dibuja con un **rombo relleno** en el extremo del todo.
 
@@ -138,10 +146,10 @@ Los **extras** de un alquiler (el GPS, la silla infantil) los crea el alquiler, 
 
 Pistas de que una relación es una **composición**:
 
-- La parte **se crea dentro** del todo (`new` en un método o en el constructor del todo).
+- La parte **puede crearse dentro** del todo (`new` en un método o en el constructor del todo).
 - La parte **no se comparte**: pertenece a **un único** todo.
 - Si el todo **se elimina, las partes desaparecen** con él.
-- La multiplicidad del extremo del todo es **siempre `1`** (una parte no puede estar en dos todos a la vez, ni existir sin ninguno).
+- La multiplicidad del extremo del todo tiene máximo `1`: puede ser `1` o `0..1`, según se permita una parte temporalmente sin propietario.
 
 Otros ejemplos:
 
@@ -154,12 +162,14 @@ Otros ejemplos:
 
 ## 6.4. Agregación frente a composición
 
+No decidas por la presencia de `new`: una parte puede crearse fuera y transferirse a un compuesto. La propiedad exclusiva y las reglas de ciclo de vida son los criterios principales. En Java, asignar `null` a una variable no destruye automáticamente el objeto ni sus partes; el recolector de basura recupera objetos que ya no son alcanzables.
+
 | Criterio | **Agregación** ◇ | **Composición** ◆ |
 |---|---|---|
 | ¿Existe la parte sin el todo? | **Sí** | **No** |
-| ¿Quién crea la parte? | Alguien **externo** | El **propio todo** |
+| ¿Quién crea la parte? | Puede ser externo | Puede ser interno o externo; no determina la relación |
 | ¿Puede compartirse entre varios todos? | **Sí** | **No** |
-| Multiplicidad en el extremo del todo | Cualquiera (`1`, `0..1`, `*`) | **Siempre `1`** (o `0..1`) |
+| Multiplicidad en el extremo del todo | Cualquiera (`1`, `0..1`, `*`) | `1` o `0..1` |
 | Si el todo se elimina… | La parte **sigue** viva | La parte **se elimina** |
 | Ejemplo del curso | `Flota ◇── Vehiculo` | `Alquiler ◆── Extra` |
 
@@ -168,8 +178,8 @@ Otros ejemplos:
 Hazte tres preguntas sobre la parte:
 
 1. **¿Seguiría existiendo si desaparece el todo?** Sí → agregación. No → composición.
-2. **¿Podría estar en otro todo distinto?** Sí → agregación. No → composición.
-3. **¿Quién la crea?** Fuera → agregación. El todo → composición.
+2. **¿Podría pertenecer simultáneamente a varios todos?** Si es así, descarta la composición.
+3. **¿Existe propiedad exclusiva y eliminación conjunta de las partes contenidas?** Si es así, la composición puede ser adecuada.
 
 !!! example "Ejemplos resueltos"
     | Frase | Relación | Justificación |
@@ -185,6 +195,8 @@ Hazte tres preguntas sobre la parte:
     La diferencia entre asociación y agregación es **muy sutil**: la agregación casi no añade información a una asociación normal, y muchos autores recomiendan no usarla si no se está seguro. La **composición**, en cambio, sí tiene consecuencias claras (la parte vive y muere con el todo). En este curso debes **saber interpretar y dibujar las tres**, pero si en un problema no está clara la diferencia entre agregación y asociación, justifica tu elección en el diagrama.
 
 ## 6.5. Dependencia
+
+Una dependencia es más general que el uso temporal de un objeto: también puede existir por utilizar un tipo o una operación estática. En este capítulo nos centramos en dependencias de uso que no necesitan una asociación estructural adicional.
 
 La **dependencia** es la relación **más débil**: una clase **usa** a otra de forma **temporal** (durante la ejecución de una operación) y **no la guarda** como parte de su estado. Se dibuja con una **línea discontinua** y una **flecha abierta** que apunta a la clase de la que se depende:
 
@@ -294,9 +306,11 @@ Es la confusión más habitual. La pregunta clave es: **¿la clase guarda al otr
 
 ### Dependencias y acoplamiento
 
-Cada flecha de dependencia es un lugar donde un cambio **se puede propagar**: si cambia la clase `Alquiler`, hay que revisar `Factura` y `Recepcion`. Un buen diseño intenta mantener **pocas dependencias** (**bajo acoplamiento**) y evitar los **ciclos** (`A ╌▶ B` y `B ╌▶ A`), porque dos clases que se necesitan mutuamente no se pueden entender, probar ni reutilizar por separado.
+Cada flecha de dependencia es un lugar donde un cambio **se puede propagar**: si cambia la clase `Alquiler`, hay que revisar `Factura` y `Recepcion`. Un buen diseño intenta mantener **pocas dependencias** (**bajo acoplamiento**) y evitar los **ciclos** (`A ╌▶ B` y `B ╌▶ A`), porque dos clases que se necesitan mutuamente pueden resultar más difíciles de entender, probar y reutilizar por separado.
 
 ## 6.6. Guía para elegir la relación
+
+El siguiente esquema es una guía para los ejemplos del curso, no un algoritmo universal. Si no existe ningún vínculo relevante, no dibujes ninguna relación. Si el enunciado no define la propiedad o el ciclo de vida, evita deducir una composición solo a partir del código.
 
 Cuando dudes, sigue este camino. Se pregunta primero **cómo se guarda** y después **qué clase de vínculo** es.
 
@@ -315,6 +329,8 @@ flowchart TD
 Y para el caso **«A es un tipo de B»**, que no aparece aquí, usarás la **herencia** (capítulo 7).
 
 ## 6.7. El modelo de la empresa de alquiler hasta ahora
+
+Lee cada línea por separado y comprueba qué regla del negocio representa. Las multiplicidades corresponden a las hipótesis del ejemplo: si una empresa permite vehículos sin flota, el extremo de `Flota` podría ser `0..1`.
 
 Reunimos todo lo visto en los capítulos 5 y 6 sobre el modelo del curso de POO. Cada tipo de relación del diagrama se corresponde con una decisión de diseño que ya conoces del código:
 
@@ -364,8 +380,8 @@ classDiagram
 
 ## Resumen del capítulo
 
-- **Agregación** (`◇`): el todo **agrupa** partes que **existen por sí solas**; pueden compartirse y se crean fuera.
-- **Composición** (`◆`): las partes **no existen sin el todo**, no se comparten y las crea el propio todo; multiplicidad `1` en el extremo del todo.
+- **Agregación** (`◇`): el todo **agrupa** partes que pueden existir independientemente; su creación no determina la relación.
+- **Composición** (`◆`): las partes tienen propiedad exclusiva y se eliminan con el todo si siguen contenidas; multiplicidad máxima `1` en el extremo del todo.
 - Ante la duda entre asociación y agregación, usa la **asociación**; la composición solo cuando haya **dependencia de vida** clara.
 - **Dependencia** (`╌╌▶`): uso **temporal** (parámetro, variable local, `new`), sin guardar el objeto en un atributo.
 - Asociación, agregación y composición se traducen en **atributos**; la dependencia, en **parámetros, retornos o variables locales**.
@@ -386,7 +402,7 @@ classDiagram
     1. **Agregación** (o asociación): los alumnos existen sin el curso y pueden estar en otros cursos.
     2. **Composición**: los capítulos no tienen sentido sin el libro y no se comparten.
     3. **Dependencia**: la tarjeta se usa solo durante la operación y no se guarda en el cajero.
-    4. **Composición**: se crean para ese ordenador y desaparecen con él. (Hoy en día la RAM suele poder cambiarse de un equipo a otro; en ese caso sería agregación. Lo importante es **justificar** la elección según el enunciado.)
+    4. **Depende de los requisitos**: si las piezas se gestionan independientemente, asociación o agregación; si el modelo exige propiedad exclusiva y eliminación conjunta, composición. Fabricarlas para un ordenador no basta para decidir.
     5. **Agregación**: los clubes existen sin la asociación y pueden estar en otra.
     6. **Asociación**: el empleado y la empresa se conocen, pero ninguno «forma parte» del otro.
 
@@ -446,8 +462,8 @@ public class Ordenador {
         Ordenador ..> Informe : «usa»
     ```
 
-    - `placa = new Placa()`: la crea el propio `Ordenador` y es un atributo → **composición**.
-    - `perifericos`: una colección de objetos **recibidos** por `conectar` → **agregación**, con multiplicidad `0..*`.
+    - `placa = new Placa()`: la crea el propio `Ordenador` y es un atributo → **posible composición**, si se presupone propiedad exclusiva y ciclo de vida dependiente.
+    - `perifericos`: una colección de objetos **recibidos** por `conectar` → **posible agregación** si se modelan como partes independientes, con multiplicidad `0..*`.
     - `Informe` solo aparece como **parámetro** → **dependencia**.
 
 **Actividad 4.** Un cajero automático recibe la tarjeta de un cliente, **consulta** su `Cuenta` y devuelve un `Recibo` que él mismo crea. El cajero no guarda ni la cuenta ni el recibo. Dibuja las clases y las relaciones.
@@ -490,3 +506,8 @@ classDiagram
         Persona "1" -- "0..*" Libro : posee
         Cliente "1" --> "0..*" Pedido : realiza
     ```
+
+**Actividad de consolidación.** Una clase recibe un objeto `Motor` en el constructor y lo guarda. ¿Puedes asegurar que existe composición?
+
+??? success "Solución"
+    No. Guardar una referencia permite inferir un vínculo estructural, pero la composición requiere conocer la propiedad exclusiva y las reglas de eliminación de las partes.

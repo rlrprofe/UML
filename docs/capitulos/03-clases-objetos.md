@@ -1,10 +1,14 @@
 # 3. Clases y objetos en UML
 
-El **diagrama de clases** es el diagrama más importante de UML y la base del resto: describe las clases de un sistema, lo que guardan, lo que pueden hacer y cómo se relacionan. En este capítulo aprenderás a dibujar y leer **una clase** y **un objeto**; en los siguientes, las relaciones entre ellos.
+En este capítulo aprenderás a distinguir una clase de un objeto, interpretar los tres compartimentos de una clase y relacionar la notación UML con Java. Si todavía no has estudiado toda la programación orientada a objetos, utiliza los ejemplos como una primera aproximación: no es necesario memorizar todos los modificadores para comprender la estructura básica.
 
-## 3.1. Lo que ya sabes de POO
+El **diagrama de clases** es uno de los diagramas fundamentales para el diseño orientado a objetos: describe las clases de un sistema, lo que guardan, lo que pueden hacer y cómo se relacionan. En este capítulo aprenderás a dibujar y leer **una clase** y **un objeto**; en los siguientes, las relaciones entre ellos.
 
-En el [curso de POO](https://rlrprofe.github.io/poo/) viste que:
+## 3.1. Conceptos básicos de POO
+
+Imagina dos coches con matrículas distintas. Ambos tienen velocidad y pueden acelerar, pero cada uno conserva su propia velocidad. La clase define qué datos y operaciones existen; el objeto contiene los valores concretos. Una variable de tipo `Coche` puede guardar una referencia a uno de esos objetos.
+
+En el [curso de POO](https://rlrprofe.github.io/poo/) se desarrollan estos conceptos:
 
 - Una **clase** es la plantilla que describe objetos con la misma estructura y comportamiento: sus **atributos** (lo que sabe) y sus **métodos** (lo que hace).
 - Un **objeto** es una instancia de una clase, con su propia identidad y con valores concretos en sus atributos.
@@ -13,6 +17,8 @@ En el [curso de POO](https://rlrprofe.github.io/poo/) viste que:
 UML da una forma estándar de **dibujar** todo eso. Usaremos la clase `Coche` del primer capítulo de POO.
 
 ## 3.2. La clase en UML
+
+Lee primero el nombre, después los datos y finalmente las operaciones. Por ejemplo, `-velocidad : int` indica un dato entero privado; `+getVelocidad() : int` indica una operación pública que devuelve un entero. No confundas el nombre del atributo con su valor actual.
 
 Una clase se dibuja como un **rectángulo dividido en tres compartimentos**:
 
@@ -73,11 +79,13 @@ Una clase se dibuja como un **rectángulo dividido en tres compartimentos**:
 
 Reglas del **nombre**:
 
-- Empieza por **mayúscula** y suele escribirse en singular y en formato *CamelCase*: `Coche`, `PlazaGaraje`.
+- Empieza por **mayúscula** y suele escribirse en singular y en formato *PascalCase* (UpperCamelCase): `Coche`, `PlazaGaraje`.
 - Es un **sustantivo** que identifica un concepto del problema, no una acción (`Coche`, no `Conducir`).
 - Debe ser el mismo que se usará en el código.
 
 ## 3.3. Atributos
+
+El tipo limita qué valores se pueden almacenar. Un atributo `boolean` admite `true` o `false`, mientras que un `int` representa un entero. La multiplicidad y las propiedades añaden reglas al modelo; Java no las comprueba automáticamente por aparecer en UML.
 
 Un atributo se escribe con esta sintaxis; solo son obligatorios el nombre y, en la práctica, el tipo:
 
@@ -101,7 +109,7 @@ Algunos ejemplos de la clase `Coche`:
 | `-velocidad : int = 0` | Atributo privado entero que empieza en 0 | `private int velocidad = 0;` |
 | `-matricula : String {readOnly}` | Atributo privado que no cambia tras asignarse | `private final String matricula;` |
 | `-totalCoches : int` (subrayado) | Atributo **de clase**: uno para todos los coches | `private static int totalCoches;` |
-| `+VELOCIDAD_MAXIMA : int = 220 {readOnly}` | Constante pública | `public static final int VELOCIDAD_MAXIMA = 220;` |
+| `+VELOCIDAD_MAXIMA : int = 220 {readOnly}` (subrayado) | Constante pública | `public static final int VELOCIDAD_MAXIMA = 220;` |
 
 !!! note "Atributos de clase y constantes"
     En UML los miembros `static` se escriben **subrayados**. Las constantes se marcan con `{readOnly}` (y por convención con el nombre en MAYÚSCULAS).
@@ -110,6 +118,8 @@ Algunos ejemplos de la clase `Coche`:
     Un atributo cuyo tipo es **otra clase del modelo** (por ejemplo, `Alquiler` tiene un `Vehiculo`) normalmente **no se escribe como atributo**: se dibuja como una **relación** entre las dos clases. Lo verás en el capítulo 5.
 
 ## 3.4. Operaciones
+
+Una operación describe un servicio disponible y su firma; el método Java contiene las instrucciones que lo implementan. Por ejemplo, el diagrama puede indicar que `acelerar` recibe un entero, pero no especifica por sí solo cómo comprobar que el coche está en marcha.
 
 Una operación (el método, visto desde el diseño) se escribe así:
 
@@ -133,18 +143,22 @@ Algunas convenciones útiles:
 
 ## 3.5. Visibilidad
 
+La encapsulación permite controlar los cambios de estado. Si `velocidad` fuera pública, cualquier código podría asignarle un valor negativo. Una operación como `acelerar` puede validar el incremento antes de modificar el atributo.
+
 La visibilidad indica **quién puede acceder** a un atributo u operación. Se escribe con un símbolo delante del nombre:
 
 | Símbolo | Visibilidad | Quién accede | Java |
 |:---:|---|---|---|
 | `+` | **Pública** | Cualquier clase | `public` |
-| `-` | **Privada** | Solo la propia clase | `private` |
+| `-` | **Privada** | La propia clase (con las particularidades de las clases anidadas en Java) | `private` |
 | `#` | **Protegida** | La clase, su paquete y sus subclases | `protected` |
 | `~` | **De paquete** | Las clases del mismo paquete | *(sin modificador)* |
 
 La regla habitual en diseño: **atributos privados (`-`) y operaciones públicas (`+`)**, como pide la encapsulación. Si en un diagrama ves un atributo público (`+velocidad : int`), conviene preguntarse si es intencionado.
 
 ## 3.6. Niveles de detalle
+
+La ausencia de un atributo en una vista simplificada no implica que la clase no lo tenga. El diagrama selecciona información según su finalidad.
 
 Un diagrama **no tiene por qué mostrarlo todo**. Según para qué lo uses, enseñarás más o menos información de cada clase:
 
@@ -174,7 +188,7 @@ Un diagrama **no tiene por qué mostrarlo todo**. Según para qué lo uses, ense
 
 === "Completa"
 
-    Diseño detallado, listo para implementar.
+    Vista detallada de la estructura y las operaciones.
 
     ```mermaid
     classDiagram
@@ -196,6 +210,8 @@ Un diagrama **no tiene por qué mostrarlo todo**. Según para qué lo uses, ense
     Muestra solo lo necesario para que el diagrama cumpla su función. Un boceto para discutir con el equipo no necesita cada getter; un diagrama de diseño para otro programador, sí necesita los tipos y las visibilidades.
 
 ## 3.7. De Java a UML (y de vuelta)
+
+Los fragmentos con `/* ... */` son esquemas de implementación, no clases completas compilables. Al trasladarlos a Java debes completar constructores, retornos y validaciones.
 
 Con la notación anterior, pasar de una clase Java a su cuadro UML es casi mecánico. Este es un resumen de la clase `Coche`:
 
@@ -247,6 +263,8 @@ Con la notación anterior, pasar de una clase Java a su cuadro UML es casi mecá
 
 ## 3.8. Interpretar una clase
 
+Comprueba también si las operaciones son coherentes con los datos: una operación `getVelocidad()` debería devolver el tipo declarado para `velocidad`.
+
 Para **leer** una clase dibujada, recórrela en este orden:
 
 1. **Nombre**: ¿qué concepto representa?
@@ -257,6 +275,8 @@ Para **leer** una clase dibujada, recórrela en este orden:
 Aplicado a `Coche`: es un concepto de la empresa de alquiler; guarda matrícula, marca, modelo, color, potencia, velocidad y si está en marcha, además de un contador de coches creados compartido por todos; ofrece operaciones para ponerlo en marcha, pararlo, acelerarlo, frenarlo, consultarlo y pintarlo; y respeta la encapsulación porque todos los atributos son privados.
 
 ## 3.9. Objetos e instanciación
+
+El operador `new` crea un objeto. Si posteriormente ejecutas `Coche otro = coche1;`, no se crea un segundo coche: ambas variables referencian el mismo objeto. Esta distinción entre identidad y valor será importante al estudiar asociaciones.
 
 Una clase es la plantilla; los **objetos** son las cosas concretas que se crean a partir de ella (instanciación, con `new` en Java). UML también sabe dibujarlos, con el **diagrama de objetos**: una «fotografía» de los objetos de un sistema en un instante dado, con los valores que tienen en ese momento.
 
@@ -454,7 +474,7 @@ classDiagram
 ??? success "Solución"
     1. **El nombre de la clase** debe empezar por mayúscula: `Coche`.
     2. **`+velocidad : int`** es un atributo público, lo que rompe la encapsulación: debe ser `-velocidad : int`.
-    3. **`matricula String`** no sigue la notación UML: falta la visibilidad y los dos puntos. Correcto: `-matricula : String`.
+    3. **`matricula String`** no sigue la notación UML: faltan los dos puntos y, según la convención del curso, la visibilidad. Correcto: `-matricula : String`.
     4. **`+acelerar : void`** parece un atributo porque le faltan los paréntesis y el parámetro. Correcto: `+acelerar(incremento : int) : void`.
 
     Diagrama corregido:
@@ -468,3 +488,8 @@ classDiagram
             +acelerar(incremento : int) void
         }
     ```
+
+**Actividad de consolidación.** Se crean dos objetos `Coche`. El primero circula a 30 km/h y el segundo está parado. ¿Qué cambia en el diagrama de clases y en el de objetos?
+
+??? success "Solución"
+    El diagrama de clases no cambia. El de objetos muestra dos instancias con valores distintos de `velocidad` y `enMarcha`.

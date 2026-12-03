@@ -1,8 +1,12 @@
 # 5. Asociaciones en profundidad
 
+En este capítulo pasaremos de representar clases aisladas a representar un sistema formado por objetos relacionados. Aprenderás a leer las multiplicidades en ambos sentidos, distinguir los nombres de asociación de los roles y decidir qué referencias necesita cada clase Java.
+
 Las clases rara vez trabajan solas: un alquiler **necesita** un vehículo y un conductor; una flota **agrupa** vehículos. Estas conexiones se dibujan como **relaciones** y son, junto a las clases, lo que da sentido a un diagrama de clases. La relación más básica y más frecuente es la **asociación**, y en este capítulo la estudiamos con todo detalle: cómo se nombra, cuántos objetos conecta, hacia dónde se puede «navegar» y cómo se convierte en código.
 
 ## 5.1. ¿Qué es una asociación?
+
+Una referencia permite que un objeto acceda a otro sin copiarlo. Por ejemplo, dos alquileres pueden referenciar al mismo conductor. Cambiar el nombre de ese conductor no crea dos conductores distintos.
 
 Una **asociación** indica que los objetos de una clase **están conectados** con objetos de otra, de modo que unos **conocen** a los otros y pueden enviarse mensajes. Se dibuja con una **línea continua** entre las dos clases.
 
@@ -46,6 +50,8 @@ La línea dice «están relacionados», pero todavía no dice **cómo** ni **cu�
 
 ## 5.2. Nombre de la asociación y sentido de lectura
 
+El triángulo de lectura junto al nombre de una asociación no equivale a una flecha de navegabilidad. El primero indica cómo leer la frase; la segunda indica hacia qué extremo se puede navegar.
+
 Se le puede poner un **nombre** (normalmente un verbo) que explique el vínculo. Junto al nombre se añade un pequeño **triángulo** que indica en qué sentido se lee (en Mermaid se suele escribir el verbo; en PlantUML se puede añadir `>` o `<`).
 
 ```text
@@ -75,6 +81,8 @@ Un buen nombre permite **leer el diagrama como frases**: «un conductor realiza 
     Usa un **verbo en presente** que forme una frase con los nombres de las clases: `Médico — atiende — Paciente`, `Profesor — imparte — Asignatura`. Evita nombres vacíos como «se relaciona con» o «tiene a».
 
 ## 5.3. Multiplicidad
+
+Para determinar cada extremo, fija un objeto concreto y pregunta cuántos objetos del otro tipo admite el enunciado. Después repite la pregunta en sentido contrario. No deduzcas la multiplicidad solo del plural del nombre.
 
 La **multiplicidad** (o cardinalidad) indica **cuántos objetos** de una clase pueden estar asociados con **un** objeto de la otra. Se escribe en cada extremo de la línea.
 
@@ -137,6 +145,8 @@ Si el diagrama guarda el **histórico** de alquileres, usa `0..*`. Si solo repre
 
 ## 5.4. Roles
 
+El nombre de asociación describe el vínculo completo; el rol identifica un extremo. En PlantUML, una etiqueta tras `:` nombra la relación, mientras que los textos junto a los extremos pueden mostrar los roles.
+
 Cada extremo de una asociación juega un **papel** o **rol** respecto al otro. El rol se escribe junto a la línea, en el extremo correspondiente, y se traduce normalmente en **el nombre del atributo** del código.
 
 Entre `Alquiler` y `Conductor`, el conductor es quien «conduce» el vehículo; entre `Alquiler` y `Vehiculo`, el vehículo es el «vehículo alquilado»:
@@ -171,12 +181,14 @@ Los roles son **imprescindibles** cuando hay varias asociaciones entre las misma
 
 ## 5.5. Navegabilidad
 
+La navegabilidad y la multiplicidad son independientes: una clase puede navegar hacia un único objeto o hacia una colección. En UML, una línea sin flechas no garantiza por sí sola que ambos extremos sean navegables; en los ejemplos bidireccionales de este curso se indica esa intención expresamente.
+
 La **navegabilidad** indica **quién conoce a quién**: desde qué clase se puede llegar a la otra. Se representa con una **flecha abierta** al final de la línea, apuntando a la clase que se **conoce**.
 
 | Notación | Significa | Ejemplo |
 |---|---|---|
-| `A ──▶ B` | **Unidireccional**: `A` conoce a `B`, pero `B` no conoce a `A` | `Alquiler` → `Vehiculo` |
-| `A ───── B` (sin flechas) | **Bidireccional** (o sin especificar): ambas se conocen | `Conductor` — `Alquiler` |
+| `A ──▶ B` | Navegabilidad hacia `B`; para excluir explícitamente el sentido inverso puede marcarse el otro extremo con una cruz | `Alquiler` → `Vehiculo` |
+| `A ───── B` (sin flechas) | **Sin navegabilidad especificada** (en este curso se usa también para ejemplos bidireccionales) | `Conductor` — `Alquiler` |
 | `A ──✕ B` | `A` **no** puede navegar a `B` (poco usada) | — |
 
 ### Unidireccional: lo habitual y lo recomendable
@@ -267,6 +279,8 @@ Si el conductor tiene que poder **consultar sus alquileres** y, a la vez, cada a
 
 ## 5.6. Asociación reflexiva
 
+No significa que un objeto deba relacionarse consigo mismo. Por ejemplo, Ana puede supervisar a Luis aunque ambos sean instancias de `Empleado`. Si el modelo prohíbe que alguien sea su propio jefe o que existan ciclos, hay que añadir esas restricciones.
+
 Una clase puede estar asociada **consigo misma**: objetos de una clase relacionados con otros de la misma clase. Es una asociación **reflexiva** y siempre necesita **roles** para distinguir los dos extremos.
 
 Ejemplo: en la empresa, algunos empleados **supervisan** a otros.
@@ -278,7 +292,7 @@ Ejemplo: en la empresa, algunos empleados **supervisan** a otros.
         class Empleado {
             -nombre : String
         }
-        Empleado "0..1 jefe" --> "0..* subordinados" Empleado : supervisa
+        Empleado "0..1 jefe" -- "0..* subordinados" Empleado : supervisa
     ```
 
 === "PlantUML"
@@ -288,7 +302,7 @@ Ejemplo: en la empresa, algunos empleados **supervisan** a otros.
     class Empleado {
       - nombre : String
     }
-    Empleado "jefe 0..1" --> "subordinados 0..*" Empleado : supervisa
+    Empleado "jefe 0..1" -- "subordinados 0..*" Empleado : supervisa
     @enduml
     ```
 
@@ -305,6 +319,8 @@ Ejemplo: en la empresa, algunos empleados **supervisan** a otros.
 Se lee: «un empleado tiene **como máximo un jefe**» (`0..1`: el director no tiene ninguno) y «un jefe tiene **cero o más subordinados**». Otros ejemplos típicos: una **categoría** con subcategorías, una **persona** con padres e hijos, una **carpeta** que contiene otras carpetas.
 
 ## 5.7. Varias asociaciones entre las mismas clases
+
+Cada asociación tiene sus propias multiplicidades. Si el titular y el segundo conductor deben ser personas diferentes, esa condición necesita una restricción adicional.
 
 Entre dos clases puede haber **más de una asociación**, cada una con un significado distinto. Los **roles** (y los nombres) permiten distinguirlas.
 
@@ -347,6 +363,8 @@ Imagina que la empresa permite añadir a un alquiler un **segundo conductor**, o
 Fíjate en que **cada rol da lugar a un atributo distinto** del mismo tipo. Sin roles, el diagrama no explicaría qué diferencia hay entre las dos líneas.
 
 ## 5.8. Relaciones muchos a muchos y clase de asociación
+
+Una clase intermedia permite distinguir dos alquileres del mismo vehículo por el mismo conductor en fechas diferentes. En UML, una clase de asociación es una notación específica; una clase intermedia ordinaria no es necesariamente idéntica en todas sus restricciones.
 
 Una asociación **muchos a muchos** conecta objetos de dos clases en los que **ambos lados** pueden tener varios: un conductor alquila **varios vehículos** a lo largo del tiempo, y un vehículo es alquilado por **varios conductores**.
 
@@ -419,6 +437,8 @@ Otros ejemplos clásicos:
 
 ## 5.9. De la asociación al código
 
+Un campo de referencia puede contener `null` incluso si UML exige `1`. Para garantizar esa multiplicidad, valida los argumentos del constructor, por ejemplo con `Objects.requireNonNull(vehiculo)`. Una colección tampoco garantiza por sí sola los límites de multiplicidad.
+
 Resumen de cómo se traduce una asociación a Java según su multiplicidad y su navegabilidad. Recuerda: **el atributo se pone en la clase desde la que se puede navegar**.
 
 | En el diagrama (`A → B`) | En la clase `A` | Ejemplo |
@@ -445,9 +465,11 @@ public class Alquiler {
 }
 ```
 
-En el constructor se **reciben** el vehículo y el conductor porque ambos **existen antes y por sí mismos**; esa es la diferencia con la composición, que verás en el capítulo 6.
+En el constructor se **reciben** el vehículo y el conductor porque ambos **existen antes y por sí mismos**; esto es coherente con una asociación independiente del ciclo de vida, aunque recibir objetos no excluye por sí solo la composición, que verás en el capítulo 6.
 
 ## 5.10. Los objetos y sus enlaces
+
+El diagrama de objetos sirve para comprobar el diseño con ejemplos concretos. Si una situación permitida por el enunciado no se puede dibujar respetando las multiplicidades, revisa el modelo.
 
 En el capítulo 3 vimos que un diagrama de objetos es una «fotografía» de objetos concretos. Ahora que hay asociaciones, esa fotografía también muestra los **enlaces**: cada línea entre dos objetos es una **instancia de una asociación** (un enlace es a la asociación lo que un objeto es a la clase).
 
@@ -665,7 +687,12 @@ public class Producto {
         class Categoria {
             -nombre : String
         }
-        Categoria "0..1 padre" --> "0..* hijas" Categoria : contiene
+        Categoria "0..1 padre" -- "0..* hijas" Categoria : contiene
     ```
 
     La multiplicidad `0..1` en el extremo `padre` permite la categoría **raíz** (sin padre), y `0..*` en `hijas` admite categorías sin subcategorías (las «hojas»). En Java: `private Categoria padre;` y `private List<Categoria> hijas = new ArrayList<>();`.
+
+**Actividad de consolidación.** Un alquiler tiene un vehículo obligatorio. Un vehículo puede no haber sido alquilado nunca. Escribe las multiplicidades y explica dónde se guarda la referencia si solo el alquiler necesita conocer el vehículo.
+
+??? success "Solución"
+    `Alquiler "0..*" --> "1" Vehiculo`. El campo `Vehiculo vehiculo` se declara en `Alquiler` y debe validarse para que no sea `null`.
