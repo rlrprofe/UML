@@ -22,18 +22,18 @@ Es la continuación natural del curso de [**Programación Orientada a Objetos**]
 4. **Atributos, operaciones y tipos en detalle**: multiplicidad, atributos derivados, enumeraciones, restricciones y cohesión.
 5. **Asociaciones**: nombre, roles, multiplicidad, navegabilidad, clases de asociación y diagrama de objetos con enlaces.
 6. **Agregación, composición y dependencia**: relaciones todo-parte y de uso.
-7. **Herencia, clases abstractas e interfaces** *(en preparación)*.
+7. [**Herencia, clases abstractas e interfaces**](capitulos/07-herencia-clases-abstractas-interfaces.md). Generalización, realización y polimorfismo.
 8. **Paquetes y organización del modelo** *(en preparación)*.
 9. **Del enunciado al diagrama** *(en preparación)*: un método para modelar y para interpretar diagramas.
 10. **Ingeniería directa e inversa** *(en preparación)*: de diagrama a código y de código a diagrama.
 
 ### Parte III · Diagramas de comportamiento
 
-11. **Panorama de los diagramas de comportamiento** *(en preparación)*.
-12. **Casos de uso** *(en preparación)*.
-13. **Diagramas de interacción** *(en preparación)*: secuencia y colaboración.
-14. **Diagramas de actividades** *(en preparación)*.
-15. **Diagramas de estados** *(en preparación)*.
+11. [**Panorama de los diagramas de comportamiento**](capitulos/11-panorama-comportamiento.md). Cómo elegir el diagrama según la pregunta.
+12. [**Casos de uso**](capitulos/12-casos-de-uso.md). Actores, objetivos y alcance del sistema.
+13. [**Diagramas de interacción**](capitulos/13-interaccion.md). Secuencia y comunicación (antes colaboración).
+14. [**Diagramas de actividades**](capitulos/14-actividades.md). Flujos, decisiones, carriles y concurrencia.
+15. [**Diagramas de estados**](capitulos/15-estados.md). Ciclo de vida y transiciones de un alquiler.
 
 ### Parte IV · Puesta en práctica
 
