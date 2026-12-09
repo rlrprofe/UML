@@ -1,0 +1,24 @@
+@startuml
+actor Cliente as C
+participant "pantalla : PantallaAlquiler" as P
+participant "servicio : ServicioAlquiler" as S
+participant "flota : Flota" as F
+C -> P : introducirSolicitud(vehiculo, fechas)
+activate P
+P -> S : solicitarAlquiler(vehiculo, fechas)
+activate S
+S -> F : estaDisponible(vehiculo, fechas)
+activate F
+F --> S : disponible
+deactivate F
+alt [disponible]
+  S -> S : registrarAlquiler(vehiculo, fechas)
+  S --> P : localizador
+  P --> C : confirmación
+else [else]
+  S --> P : rechazo
+  P --> C : aviso de falta de disponibilidad
+end
+deactivate S
+deactivate P
+@enduml

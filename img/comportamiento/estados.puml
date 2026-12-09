@@ -1,0 +1,12 @@
+@startuml
+state Confirmado
+state Activo
+state Devuelto
+state Cancelado
+[*] --> Confirmado
+Confirmado --> Activo : registrarEntrega\n[documentación y vehículo preparados]\n/ guardarFechaEntrega()
+Confirmado --> Cancelado : cancelar\n/ liberarVehiculo()
+Activo --> Devuelto : registrarDevolucion\n/ guardarFechaDevolucion()
+Devuelto --> [*]
+Cancelado --> [*]
+@enduml
