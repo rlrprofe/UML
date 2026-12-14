@@ -375,6 +375,10 @@ classDiagram
 
 El problema aparece cuando la propia relación tiene **datos**: ¿cuántos días dura?, ¿cuál es su importe?, ¿en qué fecha empieza? Esos datos **no pertenecen** ni al conductor ni al vehículo: pertenecen a **la relación entre ambos**. UML resuelve esto con una **clase de asociación**: una clase unida a la línea de la asociación con una línea discontinua.
 
+=== "UML"
+
+    ![Clase de asociación Alquiler unida con una línea discontinua a la asociación entre Conductor y Vehiculo](../img/clase-asociacion.svg)
+
 === "PlantUML"
 
     ```text
@@ -475,7 +479,9 @@ En el capítulo 3 vimos que un diagrama de objetos es una «fotografía» de obj
 
 Este diagrama muestra el estado del programa `Main` del curso de POO tras crear dos alquileres:
 
-![Diagrama de objetos con enlaces: cada alquiler enlaza a un conductor con un vehículo](../img/diagrama-objetos-enlaces.svg)
+=== "UML"
+
+    ![Diagrama de objetos con enlaces: cada alquiler enlaza a un conductor con un vehículo](../img/diagrama-objetos-enlaces.svg)
 
 === "Java"
 
@@ -497,17 +503,31 @@ Este diagrama muestra el estado del programa `Main` del curso de POO tras crear 
       dni = "12345678Z"
       nombre = "Ana"
     }
+    object "luis : Conductor" as luis {
+      dni = "87654321X"
+      nombre = "Luis"
+    }
     object "a1 : Alquiler" as a1 {
       dias = 3
+    }
+    object "a2 : Alquiler" as a2 {
+      dias = 2
     }
     object "focus : Coche" as focus {
       matricula = "5671BCD"
       marca = "Ford"
       modelo = "Focus"
     }
+    object "fh : Camion" as fh {
+      matricula = "1234XYZ"
+      marca = "Volvo"
+      modelo = "FH"
+    }
 
     a1 --> ana : conductor
     a1 --> focus : vehiculo
+    a2 --> luis : conductor
+    a2 --> fh : vehiculo
     @enduml
     ```
 
@@ -593,15 +613,21 @@ classDiagram
         Paciente "1" -- "0..*" Consulta : recibe
     ```
 
-    En PlantUML, con clase de asociación:
+    En UML y PlantUML, con clase de asociación:
 
-    ```text
-    @startuml
-    Medico "*" -- "*" Paciente : atiende
-    (Medico, Paciente) .. Consulta
-    Hospital "1" -- "1..*" Medico : emplea
-    @enduml
-    ```
+    === "UML"
+
+        ![Hospital emplea médicos; médicos y pacientes se relacionan mediante la clase de asociación Consulta](../img/actividad-hospital.svg)
+
+    === "PlantUML"
+
+        ```text
+        @startuml
+        Medico "*" -- "*" Paciente : atiende
+        (Medico, Paciente) .. Consulta
+        Hospital "1" -- "1..*" Medico : emplea
+        @enduml
+        ```
 
 **Actividad 3.** Dibuja el diagrama de clases (con multiplicidades y navegabilidad) que corresponde a este código Java:
 
@@ -653,27 +679,33 @@ public class Producto {
 **Actividad 4.** A partir del diagrama de clases de la actividad 1, dibuja un diagrama de objetos con: el socio `s1` (número 7, nombre «Marta»), dos préstamos suyos `p1` y `p2`, y dos libros distintos `l1` y `l2`.
 
 ??? success "Solución"
-    ```text
-    @startuml
-    object "s1 : Socio" as s1 {
-      numero = 7
-      nombre = "Marta"
-    }
-    object "p1 : Prestamo" as p1
-    object "p2 : Prestamo" as p2
-    object "l1 : Libro" as l1 {
-      titulo = "Dune"
-    }
-    object "l2 : Libro" as l2 {
-      titulo = "Ficciones"
-    }
+    === "UML"
 
-    s1 -- p1
-    s1 -- p2
-    p1 --> l1
-    p2 --> l2
-    @enduml
-    ```
+        ![Diagrama de objetos: el socio s1 con dos préstamos, cada uno enlazado a un libro](../img/actividad-objetos-biblioteca.svg)
+
+    === "PlantUML"
+
+        ```text
+        @startuml
+        object "s1 : Socio" as s1 {
+          numero = 7
+          nombre = "Marta"
+        }
+        object "p1 : Prestamo" as p1
+        object "p2 : Prestamo" as p2
+        object "l1 : Libro" as l1 {
+          titulo = "Dune"
+        }
+        object "l2 : Libro" as l2 {
+          titulo = "Ficciones"
+        }
+
+        s1 -- p1
+        s1 -- p2
+        p1 --> l1
+        p2 --> l2
+        @enduml
+        ```
 
     Cada préstamo tiene **un** socio y **un** libro (multiplicidad `1`), y el socio tiene **dos** préstamos, menos que el máximo de cinco. Los valores de los atributos son ejemplos inventados.
 

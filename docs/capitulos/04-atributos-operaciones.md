@@ -572,24 +572,30 @@ public class Cuenta {
 ```
 
 ??? success "Solución"
-    ```text
-    @startuml
-    skinparam classAttributeIconSize 0
+    === "UML"
 
-    class Cuenta {
-      + {static} COMISION : double {readOnly}
-      - {static} numCuentas : int
-      - iban : String {readOnly}
-      - saldo : double
-      - titulares : String [0..*]
-      + <<create>> Cuenta(iban : String)
-      + ingresar(cantidad : double) : void
-      + ingresar(cantidad : double, concepto : String) : void
-      + getSaldo() : double {query}
-      + {static} getNumCuentas() : int
-    }
-    @enduml
-    ```
+        ![Clase Cuenta con constante, contador estático, atributos privados, constructor y operaciones](../img/actividad-cuenta.svg)
+
+    === "PlantUML"
+
+        ```text
+        @startuml
+        skinparam classAttributeIconSize 0
+
+        class Cuenta {
+          + {static} COMISION : double {readOnly}
+          - {static} numCuentas : int
+          - iban : String {readOnly}
+          - saldo : double
+          - titulares : String [0..*]
+          + <<create>> Cuenta(iban : String)
+          + ingresar(cantidad : double) : void
+          + ingresar(cantidad : double, concepto : String) : void
+          + getSaldo() : double {query}
+          + {static} getNumCuentas() : int
+        }
+        @enduml
+        ```
 
     Detalles que suelen olvidarse: `COMISION` es constante (estática y `{readOnly}`), `iban` es `final` y por tanto `{readOnly}`, `ingresar` está **sobrecargada** (dos firmas) y `titulares` es una colección, que en UML se expresa con multiplicidad. El código permite una lista vacía (`[0..*]`). Si el requisito exige al menos un titular, se utilizaría `[1..*]` y habría que validarlo.
 

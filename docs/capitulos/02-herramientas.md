@@ -106,18 +106,24 @@ Crea una carpeta de trabajo y ábrela con **Archivo → Abrir carpeta** en VS Co
 1. Crea un archivo `coche.puml`.
 2. Escribe este contenido:
 
-```text
-@startuml
-skinparam classAttributeIconSize 0
+=== "PlantUML"
 
-class Coche {
-  - matricula : String
-  - velocidad : int
-  + acelerar(incremento : int) : void
-  + getVelocidad() : int
-}
-@enduml
-```
+    ```text
+    @startuml
+    skinparam classAttributeIconSize 0
+
+    class Coche {
+      - matricula : String
+      - velocidad : int
+      + acelerar(incremento : int) : void
+      + getVelocidad() : int
+    }
+    @enduml
+    ```
+
+=== "UML"
+
+    ![Clase Coche con dos atributos y dos operaciones](../img/herramientas-coche.svg)
 
 3. Pulsa `Alt+D` para abrir la **vista previa**: verás la clase dibujada y se actualiza al escribir.
 4. Para guardar la imagen, abre la **paleta de comandos** (`Ctrl+Shift+P`) y ejecuta **PlantUML: Export Current Diagram**.
@@ -128,13 +134,19 @@ Todo diagrama PlantUML va entre `@startuml` y `@enduml`. La línea `skinparam cl
 
 Las relaciones se escriben con flechas hechas de caracteres. Por ejemplo, una flota que agrupa vehículos:
 
-```text
-@startuml
-class Flota
-class Vehiculo
-Flota "1" o-- "0..*" Vehiculo : agrupa
-@enduml
-```
+=== "PlantUML"
+
+    ```text
+    @startuml
+    class Flota
+    class Vehiculo
+    Flota "1" o-- "0..*" Vehiculo : agrupa
+    @enduml
+    ```
+
+=== "UML"
+
+    ![Agregación: una flota agrupa de cero a muchos vehículos](../img/herramientas-flota-vehiculo.svg)
 
 Irás aprendiendo cada flecha en los capítulos siguientes. A lo largo del curso, cada diagrama importante incluye su código PlantUML en una pestaña para que lo copies y lo pruebes.
 

@@ -290,7 +290,9 @@ Si el nombre del objeto no importa, se puede escribir solo `: Coche` (objeto an�
 
 Este diagrama muestra el resultado de ejecutar el `PruebaCoches` del curso de POO, con tres coches de la misma clase:
 
-![Diagrama de objetos: tres coches con valores distintos](../img/diagrama-objetos.svg)
+=== "UML"
+
+    ![Diagrama de objetos: tres coches con valores distintos](../img/diagrama-objetos.svg)
 
 === "Java"
 
@@ -326,6 +328,15 @@ Este diagrama muestra el resultado de ejecutar el `PruebaCoches` del curso de PO
       potencia = 95
       velocidad = 0
       enMarcha = false
+    }
+    object "coche3 : Coche" as coche3 {
+      matricula = "8820HTX"
+      marca = "Renault"
+      modelo = "Clio"
+      color = "blanco"
+      potencia = 90
+      velocidad = 110
+      enMarcha = true
     }
     @enduml
     ```
@@ -440,22 +451,28 @@ b.pintar("verde");
 ```
 
 ??? success "Solución"
-    ```text
-    @startuml
-    object "a : Coche" as a {
-      matricula = "5671BCD"
-      color = "rojo"
-      velocidad = 60
-      enMarcha = true
-    }
-    object "b : Coche" as b {
-      matricula = "4410KLM"
-      color = "verde"
-      velocidad = 0
-      enMarcha = false
-    }
-    @enduml
-    ```
+    === "UML"
+
+        ![Diagrama de objetos: a está en marcha a 60 km/h y b, parado, es de color verde](../img/actividad-objetos-coches.svg)
+
+    === "PlantUML"
+
+        ```text
+        @startuml
+        object "a : Coche" as a {
+          matricula = "5671BCD"
+          color = "rojo"
+          velocidad = 60
+          enMarcha = true
+        }
+        object "b : Coche" as b {
+          matricula = "4410KLM"
+          color = "verde"
+          velocidad = 0
+          enMarcha = false
+        }
+        @enduml
+        ```
 
     El objeto `a` está en marcha a 60 km/h; el objeto `b` sigue parado, pero ha cambiado de color. Son dos objetos de la misma clase con **estados distintos**.
 

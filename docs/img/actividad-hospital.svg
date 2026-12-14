@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 890 208" width="890" height="208" role="img" aria-labelledby="t d">
+<title id="t">Hospital, médicos, pacientes y consultas</title>
+<desc id="d">Un hospital emplea de uno a muchos médicos; médicos y pacientes se relacionan muchos a muchos mediante la clase de asociación Consulta.</desc>
+<g font-family="Roboto, 'Segoe UI', Helvetica, Arial, sans-serif">
+<rect x="20" y="20" width="150" height="44" rx="4" fill="#f3e5f5" stroke="#8e24aa" stroke-width="2"/>
+<text x="95" y="48" font-size="17" fill="#1b1b1f" text-anchor="middle" font-weight="700">Hospital</text>
+<rect x="360" y="20" width="150" height="44" rx="4" fill="#e8eaf6" stroke="#3949ab" stroke-width="2"/>
+<text x="435" y="48" font-size="17" fill="#1b1b1f" text-anchor="middle" font-weight="700">Medico</text>
+<rect x="720" y="20" width="150" height="44" rx="4" fill="#fff3e0" stroke="#e65100" stroke-width="2"/>
+<text x="795" y="48" font-size="17" fill="#1b1b1f" text-anchor="middle" font-weight="700">Paciente</text>
+<line x1="170" y1="42" x2="360" y2="42" stroke="#455a64" stroke-width="2.5"/>
+<text x="180" y="32" font-size="14" fill="#455a64" text-anchor="start">1</text>
+<text x="350" y="32" font-size="14" fill="#455a64" text-anchor="end">1..*</text>
+<text x="265" y="32" font-size="14" fill="#455a64" text-anchor="middle" font-style="italic">emplea</text>
+<line x1="510" y1="42" x2="720" y2="42" stroke="#455a64" stroke-width="2.5"/>
+<text x="520" y="32" font-size="15" fill="#455a64" text-anchor="start">*</text>
+<text x="710" y="32" font-size="15" fill="#455a64" text-anchor="end">*</text>
+<text x="615" y="32" font-size="14" fill="#455a64" text-anchor="middle" font-style="italic">atiende</text>
+<line x1="615" y1="42" x2="615" y2="144" stroke="#455a64" stroke-width="2" stroke-dasharray="7 5"/>
+<rect x="540" y="144" width="150" height="44" rx="4" fill="#e0f2f1" stroke="#00897b" stroke-width="2"/>
+<text x="615" y="172" font-size="17" fill="#1b1b1f" text-anchor="middle" font-weight="700">Consulta</text>
+</g></svg>
