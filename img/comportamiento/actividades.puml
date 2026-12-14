@@ -1,0 +1,18 @@
+@startuml
+start
+:Introducir vehículo y fechas;
+:Verificar disponibilidad;
+if (¿Vehículo disponible?) then ([sí])
+  :Registrar alquiler confirmado;
+  fork
+    :Preparar documentación;
+  fork again
+    :Preparar vehículo;
+  end fork
+  :Registrar entrega;
+  stop
+else ([no])
+  :Comunicar falta de disponibilidad;
+  stop
+endif
+@enduml

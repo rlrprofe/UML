@@ -1,0 +1,11 @@
+@startuml
+left to right direction
+object "Cliente (actor)" as C
+object "pantalla : PantallaAlquiler" as P
+object "servicio : ServicioAlquiler" as S
+object "flota : Flota" as F
+C -- P : 1: introducirSolicitud(...) >
+P -- S : 1.1: solicitarAlquiler(...) >
+S -- F : 1.1.1: estaDisponible(...) >
+S -- S : 1.1.2: registrarAlquiler(...) >
+@enduml

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 550 94" width="550" height="94" role="img" aria-labelledby="t d">
+<title id="t">Agregación Flota - Vehiculo</title>
+<desc id="d">Una flota agrupa de cero a muchos vehículos (agregación).</desc>
+<g font-family="Roboto, 'Segoe UI', Helvetica, Arial, sans-serif">
+<rect x="20" y="30" width="140" height="44" rx="4" fill="#e8eaf6" stroke="#3949ab" stroke-width="2"/>
+<text x="90" y="58" font-size="17" fill="#1b1b1f" text-anchor="middle" font-weight="700">Flota</text>
+<rect x="390" y="30" width="140" height="44" rx="4" fill="#e8eaf6" stroke="#3949ab" stroke-width="2"/>
+<text x="460" y="58" font-size="17" fill="#1b1b1f" text-anchor="middle" font-weight="700">Vehiculo</text>
+<line x1="182" y1="52" x2="390" y2="52" stroke="#455a64" stroke-width="2.5"/>
+<polygon points="160,52 171,63 182,52 171,41" fill="#ffffff" stroke="#455a64" stroke-width="2.5"/>
+<text x="190" y="42" font-size="14" fill="#455a64" text-anchor="start">1</text>
+<text x="382" y="42" font-size="14" fill="#455a64" text-anchor="end">0..*</text>
+<text x="283" y="42" font-size="14" fill="#455a64" text-anchor="middle" font-style="italic">agrupa</text>
+</g></svg>

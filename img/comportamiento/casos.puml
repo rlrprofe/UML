@@ -1,0 +1,18 @@
+@startuml
+left to right direction
+actor Cliente as C
+actor Empleado as E
+rectangle "Aplicación de alquiler" {
+  usecase "Solicitar alquiler" as S
+  usecase "Verificar disponibilidad" as V
+  usecase "Añadir conductor adicional" as A
+  usecase "Cancelar alquiler" as X
+  usecase "Registrar devolución" as D
+}
+C -- S
+C -- A
+C -- X
+E -- D
+S ..> V : <<include>>
+A ..> S : <<extend>>
+@enduml

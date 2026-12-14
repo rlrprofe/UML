@@ -1352,9 +1352,11 @@ class Coche {
 </ul>
 <p>Si el nombre del objeto no importa, se puede escribir solo <code>: Coche</code> (objeto anónimo).</p>
 <p>Este diagrama muestra el resultado de ejecutar el <code>PruebaCoches</code> del curso de POO, con tres coches de la misma clase:</p>
-<p><img alt="Diagrama de objetos: tres coches con valores distintos" src="../../img/diagrama-objetos.svg" /></p>
-<div class="tabbed-set tabbed-alternate" data-tabs="4:2"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio" /><input id="__tabbed_4_2" name="__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="__tabbed_4_1">Java</label><label for="__tabbed_4_2">PlantUML</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="4:3"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio" /><input id="__tabbed_4_2" name="__tabbed_4" type="radio" /><input id="__tabbed_4_3" name="__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="__tabbed_4_1">UML</label><label for="__tabbed_4_2">Java</label><label for="__tabbed_4_3">PlantUML</label></div>
 <div class="tabbed-content">
+<div class="tabbed-block">
+<p><img alt="Diagrama de objetos: tres coches con valores distintos" src="../../img/diagrama-objetos.svg" /></p>
+</div>
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="n">Coche</span><span class="w"> </span><span class="n">coche1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Coche</span><span class="p">(</span><span class="s">"5671BCD"</span><span class="p">,</span><span class="w"> </span><span class="s">"Ford"</span><span class="p">,</span><span class="w"> </span><span class="s">"Focus"</span><span class="p">,</span><span class="w"> </span><span class="s">"rojo"</span><span class="p">,</span><span class="w"> </span><span class="mi">130</span><span class="p">);</span>
 <span class="n">Coche</span><span class="w"> </span><span class="n">coche2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Coche</span><span class="p">(</span><span class="s">"4410KLM"</span><span class="p">,</span><span class="w"> </span><span class="s">"Seat"</span><span class="p">,</span><span class="w"> </span><span class="s">"Ibiza"</span><span class="p">,</span><span class="w"> </span><span class="s">"azul"</span><span class="p">,</span><span class="w"> </span><span class="mi">95</span><span class="p">);</span>
@@ -1385,6 +1387,15 @@ object "coche2 : Coche" as coche2 {
   potencia = 95
   velocidad = 0
   enMarcha = false
+}
+object "coche3 : Coche" as coche3 {
+  matricula = "8820HTX"
+  marca = "Renault"
+  modelo = "Clio"
+  color = "blanco"
+  potencia = 90
+  velocidad = 110
+  enMarcha = true
 }
 @enduml
 </code></pre></div>
@@ -1516,6 +1527,12 @@ class PlazaGaraje {
 </code></pre></div>
 <details class="success">
 <summary>Solución</summary>
+<div class="tabbed-set tabbed-alternate" data-tabs="5:2"><input checked="checked" id="__tabbed_5_1" name="__tabbed_5" type="radio" /><input id="__tabbed_5_2" name="__tabbed_5" type="radio" /><div class="tabbed-labels"><label for="__tabbed_5_1">UML</label><label for="__tabbed_5_2">PlantUML</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p><img alt="Diagrama de objetos: a está en marcha a 60 km/h y b, parado, es de color verde" src="../../img/actividad-objetos-coches.svg" /></p>
+</div>
+<div class="tabbed-block">
 <div class="highlight"><pre><span></span><code>@startuml
 object "a : Coche" as a {
   matricula = "5671BCD"
@@ -1531,6 +1548,9 @@ object "b : Coche" as b {
 }
 @enduml
 </code></pre></div>
+</div>
+</div>
+</div>
 <p>El objeto <code>a</code> está en marcha a 60 km/h; el objeto <code>b</code> sigue parado, pero ha cambiado de color. Son dos objetos de la misma clase con <strong>estados distintos</strong>.</p>
 </details>
 <p><strong>Actividad 4.</strong> Este diagrama contiene <strong>cuatro errores</strong> de notación o de diseño. Encuéntralos y corrígelos:</p>

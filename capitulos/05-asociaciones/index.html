@@ -1476,8 +1476,11 @@ Alquiler "0..*" --&gt; "0..1" Conductor : segundoConductor
 <pre class="mermaid"><code>classDiagram
     Conductor "*" -- "*" Vehiculo : alquila</code></pre>
 <p>El problema aparece cuando la propia relación tiene <strong>datos</strong>: ¿cuántos días dura?, ¿cuál es su importe?, ¿en qué fecha empieza? Esos datos <strong>no pertenecen</strong> ni al conductor ni al vehículo: pertenecen a <strong>la relación entre ambos</strong>. UML resuelve esto con una <strong>clase de asociación</strong>: una clase unida a la línea de la asociación con una línea discontinua.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="9:2"><input checked="checked" id="__tabbed_9_1" name="__tabbed_9" type="radio" /><input id="__tabbed_9_2" name="__tabbed_9" type="radio" /><div class="tabbed-labels"><label for="__tabbed_9_1">PlantUML</label><label for="__tabbed_9_2">Diagrama (equivalente)</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="9:3"><input checked="checked" id="__tabbed_9_1" name="__tabbed_9" type="radio" /><input id="__tabbed_9_2" name="__tabbed_9" type="radio" /><input id="__tabbed_9_3" name="__tabbed_9" type="radio" /><div class="tabbed-labels"><label for="__tabbed_9_1">UML</label><label for="__tabbed_9_2">PlantUML</label><label for="__tabbed_9_3">Diagrama (equivalente)</label></div>
 <div class="tabbed-content">
+<div class="tabbed-block">
+<p><img alt="Clase de asociación Alquiler unida con una línea discontinua a la asociación entre Conductor y Vehiculo" src="../../img/clase-asociacion.svg" /></p>
+</div>
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code>@startuml
 skinparam classAttributeIconSize 0
@@ -1616,9 +1619,11 @@ Conductor "*" -- "*" Vehiculo
 <p>El diagrama de objetos sirve para comprobar el diseño con ejemplos concretos. Si una situación permitida por el enunciado no se puede dibujar respetando las multiplicidades, revisa el modelo.</p>
 <p>En el capítulo 3 vimos que un diagrama de objetos es una «fotografía» de objetos concretos. Ahora que hay asociaciones, esa fotografía también muestra los <strong>enlaces</strong>: cada línea entre dos objetos es una <strong>instancia de una asociación</strong> (un enlace es a la asociación lo que un objeto es a la clase).</p>
 <p>Este diagrama muestra el estado del programa <code>Main</code> del curso de POO tras crear dos alquileres:</p>
-<p><img alt="Diagrama de objetos con enlaces: cada alquiler enlaza a un conductor con un vehículo" src="../../img/diagrama-objetos-enlaces.svg" /></p>
-<div class="tabbed-set tabbed-alternate" data-tabs="10:2"><input checked="checked" id="__tabbed_10_1" name="__tabbed_10" type="radio" /><input id="__tabbed_10_2" name="__tabbed_10" type="radio" /><div class="tabbed-labels"><label for="__tabbed_10_1">Java</label><label for="__tabbed_10_2">PlantUML</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="10:3"><input checked="checked" id="__tabbed_10_1" name="__tabbed_10" type="radio" /><input id="__tabbed_10_2" name="__tabbed_10" type="radio" /><input id="__tabbed_10_3" name="__tabbed_10" type="radio" /><div class="tabbed-labels"><label for="__tabbed_10_1">UML</label><label for="__tabbed_10_2">Java</label><label for="__tabbed_10_3">PlantUML</label></div>
 <div class="tabbed-content">
+<div class="tabbed-block">
+<p><img alt="Diagrama de objetos con enlaces: cada alquiler enlaza a un conductor con un vehículo" src="../../img/diagrama-objetos-enlaces.svg" /></p>
+</div>
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="n">Vehiculo</span><span class="w"> </span><span class="n">focus</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Coche</span><span class="p">(</span><span class="s">"5671BCD"</span><span class="p">,</span><span class="w"> </span><span class="s">"Ford"</span><span class="p">,</span><span class="w"> </span><span class="s">"Focus"</span><span class="p">,</span><span class="w"> </span><span class="s">"rojo"</span><span class="p">,</span><span class="w"> </span><span class="mi">130</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">);</span>
 <span class="n">Vehiculo</span><span class="w"> </span><span class="n">fh</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Camion</span><span class="p">(</span><span class="s">"1234XYZ"</span><span class="p">,</span><span class="w"> </span><span class="s">"Volvo"</span><span class="p">,</span><span class="w"> </span><span class="s">"FH"</span><span class="p">,</span><span class="w"> </span><span class="s">"blanco"</span><span class="p">,</span><span class="w"> </span><span class="mi">460</span><span class="p">,</span><span class="w"> </span><span class="mi">18000</span><span class="p">);</span>
@@ -1635,17 +1640,31 @@ object "ana : Conductor" as ana {
   dni = "12345678Z"
   nombre = "Ana"
 }
+object "luis : Conductor" as luis {
+  dni = "87654321X"
+  nombre = "Luis"
+}
 object "a1 : Alquiler" as a1 {
   dias = 3
+}
+object "a2 : Alquiler" as a2 {
+  dias = 2
 }
 object "focus : Coche" as focus {
   matricula = "5671BCD"
   marca = "Ford"
   modelo = "Focus"
 }
+object "fh : Camion" as fh {
+  matricula = "1234XYZ"
+  marca = "Volvo"
+  modelo = "FH"
+}
 
 a1 --&gt; ana : conductor
 a1 --&gt; focus : vehiculo
+a2 --&gt; luis : conductor
+a2 --&gt; fh : vehiculo
 @enduml
 </code></pre></div>
 </div>
@@ -1742,13 +1761,22 @@ a1 --&gt; focus : vehiculo
     Hospital "1" -- "1..*" Medico : emplea
     Medico "1" -- "0..*" Consulta : realiza
     Paciente "1" -- "0..*" Consulta : recibe</code></pre>
-<p>En PlantUML, con clase de asociación:</p>
+<p>En UML y PlantUML, con clase de asociación:</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="11:2"><input checked="checked" id="__tabbed_11_1" name="__tabbed_11" type="radio" /><input id="__tabbed_11_2" name="__tabbed_11" type="radio" /><div class="tabbed-labels"><label for="__tabbed_11_1">UML</label><label for="__tabbed_11_2">PlantUML</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p><img alt="Hospital emplea médicos; médicos y pacientes se relacionan mediante la clase de asociación Consulta" src="../../img/actividad-hospital.svg" /></p>
+</div>
+<div class="tabbed-block">
 <div class="highlight"><pre><span></span><code>@startuml
 Medico "*" -- "*" Paciente : atiende
 (Medico, Paciente) .. Consulta
 Hospital "1" -- "1..*" Medico : emplea
 @enduml
 </code></pre></div>
+</div>
+</div>
+</div>
 </details>
 <p><strong>Actividad 3.</strong> Dibuja el diagrama de clases (con multiplicidades y navegabilidad) que corresponde a este código Java:</p>
 <div class="highlight"><pre><span></span><code><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Pedido</span><span class="w"> </span><span class="p">{</span>
@@ -1797,6 +1825,12 @@ Hospital "1" -- "1..*" Medico : emplea
 <p><strong>Actividad 4.</strong> A partir del diagrama de clases de la actividad 1, dibuja un diagrama de objetos con: el socio <code>s1</code> (número 7, nombre «Marta»), dos préstamos suyos <code>p1</code> y <code>p2</code>, y dos libros distintos <code>l1</code> y <code>l2</code>.</p>
 <details class="success">
 <summary>Solución</summary>
+<div class="tabbed-set tabbed-alternate" data-tabs="12:2"><input checked="checked" id="__tabbed_12_1" name="__tabbed_12" type="radio" /><input id="__tabbed_12_2" name="__tabbed_12" type="radio" /><div class="tabbed-labels"><label for="__tabbed_12_1">UML</label><label for="__tabbed_12_2">PlantUML</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p><img alt="Diagrama de objetos: el socio s1 con dos préstamos, cada uno enlazado a un libro" src="../../img/actividad-objetos-biblioteca.svg" /></p>
+</div>
+<div class="tabbed-block">
 <div class="highlight"><pre><span></span><code>@startuml
 object "s1 : Socio" as s1 {
   numero = 7
@@ -1817,6 +1851,9 @@ p1 --&gt; l1
 p2 --&gt; l2
 @enduml
 </code></pre></div>
+</div>
+</div>
+</div>
 <p>Cada préstamo tiene <strong>un</strong> socio y <strong>un</strong> libro (multiplicidad <code>1</code>), y el socio tiene <strong>dos</strong> préstamos, menos que el máximo de cinco. Los valores de los atributos son ejemplos inventados.</p>
 </details>
 <p><strong>Actividad 5.</strong> Una universidad guarda las <strong>categorías</strong> de sus asignaturas de forma jerárquica: una categoría (por ejemplo «Programación») puede estar dentro de otra («Informática»), y cada una puede contener varias subcategorías. La categoría raíz no tiene categoría superior. Dibuja el diagrama.</p>

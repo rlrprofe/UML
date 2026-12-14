@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 204" width="580" height="204" role="img" aria-labelledby="t d">
+<title id="t">Diagrama de objetos: coches a y b</title>
+<desc id="d">El objeto a (Ford Focus) está en marcha a 60 km/h; el objeto b sigue parado y se ha pintado de verde.</desc>
+<g font-family="Roboto, 'Segoe UI', Helvetica, Arial, sans-serif">
+<rect x="20" y="20" width="250" height="164" rx="4" fill="#e8eaf6" stroke="#3949ab" stroke-width="2"/>
+<text x="145" y="48" font-size="17" font-weight="700" fill="#1b1b1f" text-anchor="middle" text-decoration="underline">a : Coche</text>
+<line x1="20" y1="64" x2="270" y2="64" stroke="#3949ab" stroke-width="2"/>
+<text x="34" y="90" font-size="15" fill="#1b1b1f">matricula = <tspan font-weight="700">"5671BCD"</tspan></text>
+<text x="34" y="116" font-size="15" fill="#1b1b1f">color = <tspan font-weight="700">"rojo"</tspan></text>
+<text x="34" y="142" font-size="15" fill="#1b1b1f">velocidad = <tspan font-weight="700">60</tspan></text>
+<text x="34" y="168" font-size="15" fill="#1b1b1f">enMarcha = <tspan font-weight="700">true</tspan></text>
+<rect x="310" y="20" width="250" height="164" rx="4" fill="#e0f2f1" stroke="#00897b" stroke-width="2"/>
+<text x="435" y="48" font-size="17" font-weight="700" fill="#1b1b1f" text-anchor="middle" text-decoration="underline">b : Coche</text>
+<line x1="310" y1="64" x2="560" y2="64" stroke="#00897b" stroke-width="2"/>
+<text x="324" y="90" font-size="15" fill="#1b1b1f">matricula = <tspan font-weight="700">"4410KLM"</tspan></text>
+<text x="324" y="116" font-size="15" fill="#1b1b1f">color = <tspan font-weight="700">"verde"</tspan></text>
+<text x="324" y="142" font-size="15" fill="#1b1b1f">velocidad = <tspan font-weight="700">0</tspan></text>
+<text x="324" y="168" font-size="15" fill="#1b1b1f">enMarcha = <tspan font-weight="700">false</tspan></text>
+</g></svg>

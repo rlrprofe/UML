@@ -1192,6 +1192,9 @@
 <li>Crea un archivo <code>coche.puml</code>.</li>
 <li>Escribe este contenido:</li>
 </ol>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">PlantUML</label><label for="__tabbed_1_2">UML</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
 <div class="highlight"><pre><span></span><code>@startuml
 skinparam classAttributeIconSize 0
 
@@ -1203,6 +1206,12 @@ class Coche {
 }
 @enduml
 </code></pre></div>
+</div>
+<div class="tabbed-block">
+<p><img alt="Clase Coche con dos atributos y dos operaciones" src="../../img/herramientas-coche.svg" /></p>
+</div>
+</div>
+</div>
 <ol>
 <li>Pulsa <code>Alt+D</code> para abrir la <strong>vista previa</strong>: verás la clase dibujada y se actualiza al escribir.</li>
 <li>Para guardar la imagen, abre la <strong>paleta de comandos</strong> (<code>Ctrl+Shift+P</code>) y ejecuta <strong>PlantUML: Export Current Diagram</strong>.</li>
@@ -1210,12 +1219,21 @@ class Coche {
 <p>Todo diagrama PlantUML va entre <code>@startuml</code> y <code>@enduml</code>. La línea <code>skinparam classAttributeIconSize 0</code> hace que la visibilidad se vea con los símbolos <code>+</code> y <code>-</code> en lugar de los iconos de colores.</p>
 <h3 id="una-relacion">Una relación<a class="headerlink" href="#una-relacion" title="Permanent link">&para;</a></h3>
 <p>Las relaciones se escriben con flechas hechas de caracteres. Por ejemplo, una flota que agrupa vehículos:</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">PlantUML</label><label for="__tabbed_2_2">UML</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
 <div class="highlight"><pre><span></span><code>@startuml
 class Flota
 class Vehiculo
 Flota "1" o-- "0..*" Vehiculo : agrupa
 @enduml
 </code></pre></div>
+</div>
+<div class="tabbed-block">
+<p><img alt="Agregación: una flota agrupa de cero a muchos vehículos" src="../../img/herramientas-flota-vehiculo.svg" /></p>
+</div>
+</div>
+</div>
 <p>Irás aprendiendo cada flecha en los capítulos siguientes. A lo largo del curso, cada diagrama importante incluye su código PlantUML en una pestaña para que lo copies y lo pruebes.</p>
 <h3 id="por-que-merece-la-pena">Por qué merece la pena<a class="headerlink" href="#por-que-merece-la-pena" title="Permanent link">&para;</a></h3>
 <ul>

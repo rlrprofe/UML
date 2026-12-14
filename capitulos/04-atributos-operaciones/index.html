@@ -1709,6 +1709,12 @@ end note
 </code></pre></div>
 <details class="success">
 <summary>Solución</summary>
+<div class="tabbed-set tabbed-alternate" data-tabs="8:2"><input checked="checked" id="__tabbed_8_1" name="__tabbed_8" type="radio" /><input id="__tabbed_8_2" name="__tabbed_8" type="radio" /><div class="tabbed-labels"><label for="__tabbed_8_1">UML</label><label for="__tabbed_8_2">PlantUML</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p><img alt="Clase Cuenta con constante, contador estático, atributos privados, constructor y operaciones" src="../../img/actividad-cuenta.svg" /></p>
+</div>
+<div class="tabbed-block">
 <div class="highlight"><pre><span></span><code>@startuml
 skinparam classAttributeIconSize 0
 
@@ -1726,6 +1732,9 @@ class Cuenta {
 }
 @enduml
 </code></pre></div>
+</div>
+</div>
+</div>
 <p>Detalles que suelen olvidarse: <code>COMISION</code> es constante (estática y <code>{readOnly}</code>), <code>iban</code> es <code>final</code> y por tanto <code>{readOnly}</code>, <code>ingresar</code> está <strong>sobrecargada</strong> (dos firmas) y <code>titulares</code> es una colección, que en UML se expresa con multiplicidad. El código permite una lista vacía (<code>[0..*]</code>). Si el requisito exige al menos un titular, se utilizaría <code>[1..*]</code> y habría que validarlo.</p>
 </details>
 <p><strong>Actividad 4.</strong> Esta clase hace demasiadas cosas. Identifica las responsabilidades y propón un diseño mejor:</p>

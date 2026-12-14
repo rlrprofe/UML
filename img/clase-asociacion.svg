@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 376" width="600" height="376" role="img" aria-labelledby="t d">
+<title id="t">Clase de asociación Alquiler</title>
+<desc id="d">Conductor y Vehiculo se relacionan muchos a muchos; la clase de asociación Alquiler, unida a la línea con una línea discontinua, guarda los datos de la relación.</desc>
+<g font-family="Roboto, 'Segoe UI', Helvetica, Arial, sans-serif">
+<rect x="20" y="20" width="150" height="112" rx="4" fill="#e8eaf6" stroke="#3949ab" stroke-width="2"/>
+<text x="95" y="48" font-size="17" fill="#1b1b1f" text-anchor="middle" font-weight="700">Conductor</text>
+<line x1="20" y1="64" x2="170" y2="64" stroke="#3949ab" stroke-width="2"/>
+<text x="34" y="90" font-size="15" fill="#1b1b1f">- dni : String</text>
+<text x="34" y="116" font-size="15" fill="#1b1b1f">- nombre : String</text>
+<rect x="430" y="20" width="150" height="86" rx="4" fill="#fff3e0" stroke="#e65100" stroke-width="2"/>
+<text x="505" y="48" font-size="17" fill="#1b1b1f" text-anchor="middle" font-weight="700">Vehiculo</text>
+<line x1="430" y1="64" x2="580" y2="64" stroke="#e65100" stroke-width="2"/>
+<text x="444" y="90" font-size="15" fill="#1b1b1f">- matricula : String</text>
+<line x1="170" y1="63" x2="430" y2="63" stroke="#455a64" stroke-width="2.5"/>
+<text x="182" y="53" font-size="15" fill="#455a64" text-anchor="start">*</text>
+<text x="418" y="53" font-size="15" fill="#455a64" text-anchor="end">*</text>
+<line x1="300" y1="63" x2="300" y2="202" stroke="#455a64" stroke-width="2" stroke-dasharray="7 5"/>
+<rect x="206.5" y="202" width="187" height="154" rx="4" fill="#e0f2f1" stroke="#00897b" stroke-width="2"/>
+<text x="300" y="230" font-size="17" fill="#1b1b1f" text-anchor="middle" font-weight="700">Alquiler</text>
+<line x1="206.5" y1="246" x2="393.5" y2="246" stroke="#00897b" stroke-width="2"/>
+<text x="220.5" y="272" font-size="15" fill="#1b1b1f">- dias : int</text>
+<text x="220.5" y="298" font-size="15" fill="#1b1b1f">- fechaInicio : LocalDate</text>
+<line x1="206.5" y1="314" x2="393.5" y2="314" stroke="#00897b" stroke-width="2"/>
+<text x="220.5" y="340" font-size="15" fill="#1b1b1f">+ getTotal() : double</text>
+</g></svg>
