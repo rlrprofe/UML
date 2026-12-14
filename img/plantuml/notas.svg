@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 194" width="576" height="194" role="img" aria-labelledby="t d">
+<title id="t">Clase con color y nota</title>
+<desc id="d">La clase Coche, con fondo azul claro, lleva una nota a su derecha: solo puede acelerar si está en marcha.</desc>
+<g font-family="Roboto, 'Segoe UI', Helvetica, Arial, sans-serif">
+<rect width="576" height="194" rx="6" fill="#ffffff"/>
+<rect x="20" y="20" width="246" height="154" rx="4" fill="#e8eaf6" stroke="#3949ab" stroke-width="2"/>
+<text x="143" y="48" font-size="17" fill="#1b1b1f" text-anchor="middle" font-weight="700">Coche</text>
+<line x1="20" y1="64" x2="266" y2="64" stroke="#3949ab" stroke-width="2"/>
+<text x="34" y="90" font-size="15" fill="#1b1b1f">- velocidad : int</text>
+<text x="34" y="116" font-size="15" fill="#1b1b1f">- enMarcha : boolean</text>
+<line x1="20" y1="132" x2="266" y2="132" stroke="#3949ab" stroke-width="2"/>
+<text x="34" y="158" font-size="15" fill="#1b1b1f">+ acelerar(incremento : int) : void</text>
+<polygon points="346,42 542,42 556,56 556,116 346,116" fill="#fff9c4" stroke="#f9a825" stroke-width="2"/>
+<polygon points="542,42 542,56 556,56" fill="#fdf0a0" stroke="#f9a825" stroke-width="2"/>
+<text x="360" y="72" font-size="15" fill="#1b1b1f">Solo puede acelerar</text>
+<text x="360" y="94" font-size="15" fill="#1b1b1f">si está en marcha.</text>
+<line x1="266" y1="79" x2="346" y2="79" stroke="#455a64" stroke-width="2" stroke-dasharray="7 5"/>
+</g></svg>

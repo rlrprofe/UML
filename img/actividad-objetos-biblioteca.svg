@@ -2,6 +2,7 @@
 <title id="t">Diagrama de objetos de la biblioteca</title>
 <desc id="d">El socio s1 (Marta) enlaza con dos préstamos p1 y p2; p1 se refiere al libro l1 (Dune) y p2 al libro l2 (Ficciones).</desc>
 <g font-family="Roboto, 'Segoe UI', Helvetica, Arial, sans-serif">
+<rect width="920" height="255" rx="6" fill="#ffffff"/>
 <rect x="20" y="70" width="190" height="112" rx="4" fill="#e8eaf6" stroke="#3949ab" stroke-width="2"/>
 <text x="115" y="98" font-size="17" font-weight="700" fill="#1b1b1f" text-anchor="middle" text-decoration="underline">s1 : Socio</text>
 <line x1="20" y1="114" x2="210" y2="114" stroke="#3949ab" stroke-width="2"/>

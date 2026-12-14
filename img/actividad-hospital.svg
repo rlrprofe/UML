@@ -2,6 +2,7 @@
 <title id="t">Hospital, médicos, pacientes y consultas</title>
 <desc id="d">Un hospital emplea de uno a muchos médicos; médicos y pacientes se relacionan muchos a muchos mediante la clase de asociación Consulta.</desc>
 <g font-family="Roboto, 'Segoe UI', Helvetica, Arial, sans-serif">
+<rect width="890" height="208" rx="6" fill="#ffffff"/>
 <rect x="20" y="20" width="150" height="44" rx="4" fill="#f3e5f5" stroke="#8e24aa" stroke-width="2"/>
 <text x="95" y="48" font-size="17" fill="#1b1b1f" text-anchor="middle" font-weight="700">Hospital</text>
 <rect x="360" y="20" width="150" height="44" rx="4" fill="#e8eaf6" stroke="#3949ab" stroke-width="2"/>

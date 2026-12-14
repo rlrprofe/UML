@@ -1,0 +1,2827 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Curso de modelado con UML para Entornos de Desarrollo - diagramas de clases y diagramas de comportamiento">
+      
+      
+      
+        <link rel="canonical" href="https://rlrprofe.github.io/UML/anexos/plantuml/">
+      
+      
+        <link rel="prev" href="../../capitulos/06-agregacion-composicion-dependencia/">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>A. Guía de sintaxis de PlantUML - UML · Diagramas de clases y de comportamiento</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#anexo-a-guia-de-sintaxis-de-plantuml" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../.." title="UML · Diagramas de clases y de comportamiento" class="md-header__button md-logo" aria-label="UML · Diagramas de clases y de comportamiento" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            UML · Diagramas de clases y de comportamiento
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              A. Guía de sintaxis de PlantUML
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Cambiar a modo oscuro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Cambiar a modo oscuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Cambiar a modo claro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Cambiar a modo claro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/rlrprofe/UML" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    rlrprofe/UML
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="UML · Diagramas de clases y de comportamiento" class="md-nav__button md-logo" aria-label="UML · Diagramas de clases y de comportamiento" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    UML · Diagramas de clases y de comportamiento
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/rlrprofe/UML" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    rlrprofe/UML
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Parte I · Fundamentos de UML
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Parte I · Fundamentos de UML
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../capitulos/01-introduccion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Introducción a UML
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../capitulos/02-herramientas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Herramientas CASE
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Parte II · Diagramas de clases
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Parte II · Diagramas de clases
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../capitulos/03-clases-objetos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Clases y objetos en UML
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../capitulos/04-atributos-operaciones/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Atributos, operaciones y tipos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../capitulos/05-asociaciones/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Asociaciones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../capitulos/06-agregacion-composicion-dependencia/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Agregación, composición y dependencia
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Anexos
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Anexos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    A. Guía de sintaxis de PlantUML
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    A. Guía de sintaxis de PlantUML
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#a1-como-funciona-plantuml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A.1. Cómo funciona PlantUML
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="A.1. Cómo funciona PlantUML">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#estructura-minima" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Estructura mínima
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reglas-generales-de-escritura" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reglas generales de escritura
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#directivas-al-comienzo-del-diagrama" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Directivas al comienzo del diagrama
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a2-clases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A.2. Clases
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="A.2. Clases">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a21-una-clase-con-sus-miembros" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A.2.1. Una clase con sus miembros
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a22-clases-abstractas-interfaces-y-enumeraciones" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A.2.2. Clases abstractas, interfaces y enumeraciones
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a3-relaciones" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A.3. Relaciones
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="A.3. Relaciones">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a31-catalogo-de-flechas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A.3.1. Catálogo de flechas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a32-multiplicidad-nombre-y-roles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A.3.2. Multiplicidad, nombre y roles
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a33-colocar-los-elementos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A.3.3. Colocar los elementos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a34-clase-de-asociacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A.3.4. Clase de asociación
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a35-ejemplo-integrado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A.3.5. Ejemplo integrado
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a4-objetos-y-enlaces" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A.4. Objetos y enlaces
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a5-organizar-el-diagrama-y-mejorar-su-aspecto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A.5. Organizar el diagrama y mejorar su aspecto
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="A.5. Organizar el diagrama y mejorar su aspecto">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a51-paquetes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A.5.1. Paquetes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a52-notas-y-colores" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A.5.2. Notas y colores
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a6-diagramas-de-comportamiento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A.6. Diagramas de comportamiento
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="A.6. Diagramas de comportamiento">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a61-casos-de-uso" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A.6.1. Casos de uso
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a62-diagrama-de-secuencia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A.6.2. Diagrama de secuencia
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a63-diagrama-de-comunicacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A.6.3. Diagrama de comunicación
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a64-diagrama-de-actividades" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A.6.4. Diagrama de actividades
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a65-diagrama-de-estados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A.6.5. Diagrama de estados
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a7-exportar-y-resolver-problemas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A.7. Exportar y resolver problemas
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="A.7. Exportar y resolver problemas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a71-obtener-la-imagen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A.7.1. Obtener la imagen
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a72-errores-frecuentes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A.7.2. Errores frecuentes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a8-chuleta" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A.8. Chuleta
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="A.8. Chuleta">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#estructura-y-directivas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Estructura y directivas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#elementos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Elementos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#miembros" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Miembros
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#relaciones" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Relaciones
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#resumen-del-anexo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resumen del anexo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#actividades" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Actividades
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#a1-como-funciona-plantuml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A.1. Cómo funciona PlantUML
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="A.1. Cómo funciona PlantUML">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#estructura-minima" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Estructura mínima
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reglas-generales-de-escritura" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reglas generales de escritura
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#directivas-al-comienzo-del-diagrama" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Directivas al comienzo del diagrama
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a2-clases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A.2. Clases
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="A.2. Clases">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a21-una-clase-con-sus-miembros" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A.2.1. Una clase con sus miembros
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a22-clases-abstractas-interfaces-y-enumeraciones" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A.2.2. Clases abstractas, interfaces y enumeraciones
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a3-relaciones" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A.3. Relaciones
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="A.3. Relaciones">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a31-catalogo-de-flechas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A.3.1. Catálogo de flechas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a32-multiplicidad-nombre-y-roles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A.3.2. Multiplicidad, nombre y roles
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a33-colocar-los-elementos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A.3.3. Colocar los elementos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a34-clase-de-asociacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A.3.4. Clase de asociación
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a35-ejemplo-integrado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A.3.5. Ejemplo integrado
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a4-objetos-y-enlaces" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A.4. Objetos y enlaces
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a5-organizar-el-diagrama-y-mejorar-su-aspecto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A.5. Organizar el diagrama y mejorar su aspecto
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="A.5. Organizar el diagrama y mejorar su aspecto">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a51-paquetes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A.5.1. Paquetes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a52-notas-y-colores" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A.5.2. Notas y colores
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a6-diagramas-de-comportamiento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A.6. Diagramas de comportamiento
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="A.6. Diagramas de comportamiento">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a61-casos-de-uso" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A.6.1. Casos de uso
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a62-diagrama-de-secuencia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A.6.2. Diagrama de secuencia
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a63-diagrama-de-comunicacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A.6.3. Diagrama de comunicación
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a64-diagrama-de-actividades" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A.6.4. Diagrama de actividades
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a65-diagrama-de-estados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A.6.5. Diagrama de estados
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a7-exportar-y-resolver-problemas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A.7. Exportar y resolver problemas
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="A.7. Exportar y resolver problemas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a71-obtener-la-imagen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A.7.1. Obtener la imagen
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a72-errores-frecuentes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A.7.2. Errores frecuentes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a8-chuleta" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A.8. Chuleta
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="A.8. Chuleta">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#estructura-y-directivas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Estructura y directivas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#elementos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Elementos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#miembros" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Miembros
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#relaciones" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Relaciones
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#resumen-del-anexo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resumen del anexo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#actividades" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Actividades
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="anexo-a-guia-de-sintaxis-de-plantuml">Anexo A · Guía de sintaxis de PlantUML<a class="headerlink" href="#anexo-a-guia-de-sintaxis-de-plantuml" title="Permanent link">&para;</a></h1>
+<p>En el <a href="../../capitulos/02-herramientas/#25-plantuml-en-visual-studio-code">capítulo 2</a> viste qué es PlantUML y cómo dibujar tu primer diagrama. Este anexo es la <strong>guía de consulta completa</strong>: cómo se escribe cada elemento de UML que aparece en el curso, qué dibujo produce y cuáles son los errores más frecuentes.</p>
+<p>Todos los ejemplos usan la empresa de alquiler de vehículos de los capítulos y tienen dos pestañas: <strong>UML</strong>, con el dibujo, y <strong>PlantUML</strong>, con el código que puedes copiar y probar en VS Code.</p>
+<div class="admonition info">
+<p class="admonition-title">Cómo usar este anexo</p>
+<p>No hace falta leerlo de principio a fin. Consulta el apartado que necesites mientras haces los diagramas de los capítulos. La <a href="#a8-chuleta">chuleta del apartado A.8</a> resume toda la sintaxis en una página.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Sobre los dibujos</p>
+<p>El dibujo de la pestaña <strong>UML</strong> muestra qué significa cada instrucción. La <strong>disposición</strong> de las cajas la decide PlantUML, así que en tu pantalla puede aparecer colocada de otra forma, aunque el significado es el mismo.</p>
+</div>
+<h2 id="a1-como-funciona-plantuml">A.1. Cómo funciona PlantUML<a class="headerlink" href="#a1-como-funciona-plantuml" title="Permanent link">&para;</a></h2>
+<p>PlantUML <strong>no dibuja con el ratón</strong>: lee un texto y genera la imagen. El texto se guarda en un archivo con extensión <code>.puml</code>.</p>
+<pre class="mermaid"><code>flowchart LR
+    A["Archivo .puml&lt;br/&gt;(texto)"] --&gt; B["Motor PlantUML&lt;br/&gt;(Java + Graphviz)"]
+    B --&gt; C["Imagen&lt;br/&gt;PNG o SVG"]</code></pre>
+<p>Tú describes <strong>qué elementos hay y cómo se relacionan</strong>; PlantUML decide dónde coloca cada caja. Por eso un diagrama cambia de aspecto si añades un elemento, pero el significado sigue siendo el que escribiste.</p>
+<h3 id="estructura-minima">Estructura mínima<a class="headerlink" href="#estructura-minima" title="Permanent link">&para;</a></h3>
+<p>Todo diagrama va entre <code>@startuml</code> y <code>@enduml</code>. Entre las dos líneas escribes el contenido. Este es el diagrama más corto posible: una clase sin nada dentro.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">UML</label><label for="__tabbed_1_2">PlantUML</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p><img alt="Una clase llamada Coche, solo con el nombre" src="../../img/plantuml/minimo.svg" /></p>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>@startuml
+class Coche
+@enduml
+</code></pre></div>
+</div>
+</div>
+</div>
+<h3 id="reglas-generales-de-escritura">Reglas generales de escritura<a class="headerlink" href="#reglas-generales-de-escritura" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Regla</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Una instrucción por línea. Las líneas en blanco se ignoran.</td>
+<td><code>class Coche</code></td>
+</tr>
+<tr>
+<td>Las <strong>palabras clave</strong> se escriben en minúsculas.</td>
+<td><code>class</code>, <code>interface</code>, <code>note</code>, <code>package</code></td>
+</tr>
+<tr>
+<td>Los <strong>nombres</strong> distinguen mayúsculas de minúsculas.</td>
+<td><code>Coche</code> y <code>coche</code> son elementos distintos</td>
+</tr>
+<tr>
+<td>Un nombre con espacios o símbolos va <strong>entre comillas</strong> y con un <strong>alias</strong>.</td>
+<td><code>class "Plaza Garaje" as PlazaGaraje</code></td>
+</tr>
+<tr>
+<td>Un comentario de una línea empieza por un apóstrofo.</td>
+<td><code>' esto no se dibuja</code></td>
+</tr>
+<tr>
+<td>Un comentario de varias líneas va entre <code>/'</code> y <code>'/</code>.</td>
+<td><code>/' varias líneas '/</code></td>
+</tr>
+<tr>
+<td>Un elemento que aparece en una relación sin haberlo declarado se <strong>crea solo</strong>.</td>
+<td><code>Flota o-- Vehiculo</code> crea las dos clases</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">Declara siempre las clases</p>
+<p>Aunque PlantUML crea las clases al usarlas, <strong>declararlas antes de las relaciones</strong> hace el código más legible y evita crear una clase por un error al escribir su nombre (<code>Vehiculos</code> en lugar de <code>Vehiculo</code>).</p>
+</div>
+<h3 id="directivas-al-comienzo-del-diagrama">Directivas al comienzo del diagrama<a class="headerlink" href="#directivas-al-comienzo-del-diagrama" title="Permanent link">&para;</a></h3>
+<p>Estas líneas se escriben justo debajo de <code>@startuml</code> y cambian el aspecto de todo el diagrama.</p>
+<table>
+<thead>
+<tr>
+<th>Directiva</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>skinparam classAttributeIconSize 0</code></td>
+<td>Muestra la visibilidad con los símbolos <code>+</code>, <code>-</code>, <code>#</code> y <code>~</code> en lugar de iconos de colores.</td>
+</tr>
+<tr>
+<td><code>left to right direction</code></td>
+<td>Coloca los elementos <strong>en horizontal</strong> (de izquierda a derecha) en lugar de en vertical.</td>
+</tr>
+<tr>
+<td><code>hide circle</code></td>
+<td>Oculta el círculo con la letra (<code>C</code>, <code>I</code>…) que aparece junto al nombre de cada clase.</td>
+</tr>
+<tr>
+<td><code>hide empty members</code></td>
+<td>No dibuja los compartimentos de atributos u operaciones que estén vacíos.</td>
+</tr>
+<tr>
+<td><code>title Texto</code></td>
+<td>Pone un título al diagrama.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="a2-clases">A.2. Clases<a class="headerlink" href="#a2-clases" title="Permanent link">&para;</a></h2>
+<h3 id="a21-una-clase-con-sus-miembros">A.2.1. Una clase con sus miembros<a class="headerlink" href="#a21-una-clase-con-sus-miembros" title="Permanent link">&para;</a></h3>
+<p>Los atributos y las operaciones se escriben dentro de llaves, <strong>una línea por miembro</strong>. PlantUML decide si una línea es un atributo o una operación según tenga <strong>paréntesis</strong>.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">UML</label><label for="__tabbed_2_2">PlantUML</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p><img alt="Clase Coche con constante y contador estáticos subrayados, atributos privados, constructor y operaciones" src="../../img/plantuml/clase.svg" /></p>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>@startuml
+skinparam classAttributeIconSize 0
+
+class Coche {
+  + {static} VELOCIDAD_MAXIMA : int {readOnly}
+  - {static} totalCoches : int
+  - matricula : String {readOnly}
+  - velocidad : int
+  + &lt;&lt;create&gt;&gt; Coche(matricula : String)
+  + acelerar(incremento : int) : void
+  + {static} getTotalCoches() : int
+}
+@enduml
+</code></pre></div>
+</div>
+</div>
+</div>
+<p>Cada línea sigue el mismo orden que ya conoces del <a href="../../capitulos/03-clases-objetos/">capítulo 3</a>: visibilidad, nombre, tipo.</p>
+<table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Cómo se escribe</th>
+<th>Qué se dibuja</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Visibilidad</td>
+<td><code>+</code> pública, <code>-</code> privada, <code>#</code> protegida, <code>~</code> de paquete</td>
+<td>El símbolo delante del miembro</td>
+</tr>
+<tr>
+<td>Atributo</td>
+<td><code>- velocidad : int</code></td>
+<td><code>- velocidad : int</code></td>
+</tr>
+<tr>
+<td>Atributo con valor inicial</td>
+<td><code>- velocidad : int = 0</code></td>
+<td>Se muestra tal cual</td>
+</tr>
+<tr>
+<td>Operación</td>
+<td><code>+ acelerar(incremento : int) : void</code></td>
+<td>Una línea en el compartimento inferior</td>
+</tr>
+<tr>
+<td>Miembro <strong>estático</strong></td>
+<td><code>{static}</code></td>
+<td>Subrayado</td>
+</tr>
+<tr>
+<td>Operación <strong>abstracta</strong></td>
+<td><code>{abstract}</code></td>
+<td>Cursiva</td>
+</tr>
+<tr>
+<td>Propiedad como <code>{readOnly}</code></td>
+<td>Se escribe al final de la línea</td>
+<td>Se muestra como texto, sin efecto especial</td>
+</tr>
+<tr>
+<td>Constructor</td>
+<td><code>+ &lt;&lt;create&gt;&gt; Coche(matricula : String)</code></td>
+<td>Aparece con el estereotipo «create»</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Orden de los modificadores</p>
+<p><code>{static}</code> y <code>{abstract}</code> pueden escribirse antes o después del símbolo de visibilidad: <code>+ {static} getTotalCoches() : int</code> y <code>{static} + getTotalCoches() : int</code> producen el mismo dibujo.</p>
+</div>
+<p>Una clase <strong>sin miembros</strong> se declara solo con su nombre (<code>class Flota</code>), sin llaves. Una clase con un <strong>nombre largo</strong> se declara con comillas y alias: <code>class "Plaza Garaje" as PlazaGaraje</code>. Después se usa siempre el alias en las relaciones.</p>
+<h3 id="a22-clases-abstractas-interfaces-y-enumeraciones">A.2.2. Clases abstractas, interfaces y enumeraciones<a class="headerlink" href="#a22-clases-abstractas-interfaces-y-enumeraciones" title="Permanent link">&para;</a></h3>
+<p>Cada tipo de elemento tiene su palabra clave. Los <strong>valores</strong> de una enumeración se escriben uno por línea, sin tipo ni visibilidad.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">UML</label><label for="__tabbed_3_2">PlantUML</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p><img alt="Vehiculo como clase abstracta en cursiva, Resumible como interfaz y Combustible como enumeración con tres valores" src="../../img/plantuml/clasificadores.svg" /></p>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>@startuml
+skinparam classAttributeIconSize 0
+
+abstract class Vehiculo {
+  - matricula : String
+  + {abstract} calcularTarifaDiaria() : double
+}
+interface Resumible {
+  + generarResumen() : String
+}
+enum Combustible {
+  GASOLINA
+  DIESEL
+  ELECTRICO
+}
+@enduml
+</code></pre></div>
+</div>
+</div>
+</div>
+<table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Palabra clave</th>
+<th>Cómo se reconoce en el dibujo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Clase</td>
+<td><code>class</code></td>
+<td>Nombre en negrita</td>
+</tr>
+<tr>
+<td>Clase abstracta</td>
+<td><code>abstract class</code></td>
+<td>Nombre en cursiva</td>
+</tr>
+<tr>
+<td>Interfaz</td>
+<td><code>interface</code></td>
+<td>Estereotipo «interface»</td>
+</tr>
+<tr>
+<td>Enumeración</td>
+<td><code>enum</code></td>
+<td>Estereotipo «enumeration» y la lista de valores</td>
+</tr>
+</tbody>
+</table>
+<p>Un <strong>estereotipo</strong> propio se añade tras el nombre: <code>class Coche &lt;&lt;Entity&gt;&gt;</code> dibuja «Entity» sobre el nombre de la clase.</p>
+<h2 id="a3-relaciones">A.3. Relaciones<a class="headerlink" href="#a3-relaciones" title="Permanent link">&para;</a></h2>
+<h3 id="a31-catalogo-de-flechas">A.3.1. Catálogo de flechas<a class="headerlink" href="#a31-catalogo-de-flechas" title="Permanent link">&para;</a></h3>
+<p>Las relaciones se escriben con <strong>flechas hechas de caracteres</strong>. Esta tabla reúne todas las que se usan en el curso, con el dibujo que produce cada una.</p>
+<table>
+<thead>
+<tr>
+<th>Relación</th>
+<th>Cómo se escribe</th>
+<th>Dibujo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Asociación</td>
+<td><code>Conductor -- Alquiler</code></td>
+<td><img alt="Línea continua entre Conductor y Alquiler" src="../../img/plantuml/rel-asociacion.svg" width="380" /></td>
+</tr>
+<tr>
+<td>Asociación navegable</td>
+<td><code>Alquiler --&gt; Vehiculo</code></td>
+<td><img alt="Flecha de Alquiler hacia Vehiculo" src="../../img/plantuml/rel-navegable.svg" width="380" /></td>
+</tr>
+<tr>
+<td>Asociación bidireccional</td>
+<td><code>Conductor &lt;--&gt; Alquiler</code></td>
+<td><img alt="Flechas en ambos extremos" src="../../img/plantuml/rel-bidireccional.svg" width="380" /></td>
+</tr>
+<tr>
+<td>Agregación</td>
+<td><code>Flota "1" o-- "0..*" Vehiculo : agrupa</code></td>
+<td><img alt="Rombo hueco en Flota" src="../../img/plantuml/rel-agregacion.svg" width="380" /></td>
+</tr>
+<tr>
+<td>Composición</td>
+<td><code>Alquiler "1" *-- "0..*" Extra : incluye</code></td>
+<td><img alt="Rombo relleno en Alquiler" src="../../img/plantuml/rel-composicion.svg" width="380" /></td>
+</tr>
+<tr>
+<td>Dependencia</td>
+<td><code>Recepcion ..&gt; Alquiler : &lt;&lt;instantiate&gt;&gt;</code></td>
+<td><img alt="Flecha discontinua de Recepcion hacia Alquiler" src="../../img/plantuml/rel-dependencia.svg" width="380" /></td>
+</tr>
+<tr>
+<td>Generalización (herencia)</td>
+<td><code>Vehiculo &lt;&#124;-- Coche</code></td>
+<td><img alt="Triángulo hueco en Vehiculo" src="../../img/plantuml/rel-generalizacion.svg" width="380" /></td>
+</tr>
+<tr>
+<td>Realización (interfaz)</td>
+<td><code>Resumible &lt;&#124;.. Alquiler</code></td>
+<td><img alt="Línea discontinua con triángulo hueco en Resumible" src="../../img/plantuml/rel-realizacion.svg" width="380" /></td>
+</tr>
+</tbody>
+</table>
+<p>En la última fila, <code>Resumible</code> se ha declarado antes con <code>interface Resumible</code>. Los capítulos <a href="../../capitulos/05-asociaciones/">5</a>, <a href="../../capitulos/06-agregacion-composicion-dependencia/">6</a> y <a href="../../capitulos/07-herencia-clases-abstractas-interfaces/">7</a> explican cuándo conviene cada una.</p>
+<p><strong>Cómo recordarlas.</strong> Una flecha se compone de tres partes:</p>
+<ul>
+<li><strong>La línea.</strong> Dos guiones (<code>--</code>) dan una línea <strong>continua</strong>; dos puntos (<code>..</code>) la dan <strong>discontinua</strong>.</li>
+<li><strong>La cabeza.</strong> Se escribe <strong>en el extremo donde quieres que aparezca</strong>: <code>&lt;|</code> o <code>|&gt;</code> es un triángulo, <code>o</code> es un rombo hueco, <code>*</code> es un rombo relleno y <code>&gt;</code> o <code>&lt;</code> es una flecha abierta.</li>
+<li><strong>Los nombres.</strong> Van a los lados de la flecha. En herencia y realización se escribe primero el elemento <strong>general</strong>.</li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">Dos formas de escribir la misma herencia</p>
+<p><code>Vehiculo &lt;|-- Coche</code> y <code>Coche --|&gt; Vehiculo</code> dibujan lo mismo: el triángulo queda siempre en <code>Vehiculo</code>. Elige la que te resulte más fácil de leer y úsala en todo el diagrama.</p>
+</div>
+<h3 id="a32-multiplicidad-nombre-y-roles">A.3.2. Multiplicidad, nombre y roles<a class="headerlink" href="#a32-multiplicidad-nombre-y-roles" title="Permanent link">&para;</a></h3>
+<p>Se añaden a la relación sin cambiar la flecha:</p>
+<ul>
+<li>La <strong>multiplicidad</strong> va entre comillas, junto al extremo al que se refiere.</li>
+<li>El <strong>nombre</strong> de la relación va al final, tras dos puntos. Un <code>&gt;</code> o un <code>&lt;</code> al final del nombre dibuja un pequeño triángulo que indica el <strong>sentido de lectura</strong>.</li>
+<li>Un <strong>rol</strong> se escribe dentro de las mismas comillas que la multiplicidad: <code>Categoria "0..1 padre" -- "0..* hijas" Categoria : contiene</code>.</li>
+</ul>
+<div class="tabbed-set tabbed-alternate" data-tabs="4:2"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio" /><input id="__tabbed_4_2" name="__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="__tabbed_4_1">UML</label><label for="__tabbed_4_2">PlantUML</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p><img alt="Conductor realiza de cero a muchos alquileres; cada alquiler navega hacia un vehículo" src="../../img/plantuml/multiplicidad-vertical.svg" /></p>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>@startuml
+skinparam classAttributeIconSize 0
+
+class Conductor
+class Alquiler
+class Vehiculo
+
+Conductor "1" -- "0..*" Alquiler : realiza &gt;
+Alquiler "0..*" --&gt; "1" Vehiculo
+@enduml
+</code></pre></div>
+</div>
+</div>
+</div>
+<p>La multiplicidad se lee <strong>desde un extremo mirando el número del extremo opuesto</strong>, como se explicó en el <a href="../../capitulos/05-asociaciones/">capítulo 5</a>: «un conductor realiza de cero a muchos alquileres» y «un alquiler lo realiza exactamente un conductor».</p>
+<h3 id="a33-colocar-los-elementos">A.3.3. Colocar los elementos<a class="headerlink" href="#a33-colocar-los-elementos" title="Permanent link">&para;</a></h3>
+<p>Por defecto PlantUML coloca los elementos <strong>de arriba abajo</strong>. Con <code>left to right direction</code> los coloca <strong>en fila</strong>, algo muy útil cuando el diagrama es ancho. Este es el mismo ejemplo del apartado anterior con esa directiva:</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="5:2"><input checked="checked" id="__tabbed_5_1" name="__tabbed_5" type="radio" /><input id="__tabbed_5_2" name="__tabbed_5" type="radio" /><div class="tabbed-labels"><label for="__tabbed_5_1">UML</label><label for="__tabbed_5_2">PlantUML</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p><img alt="Los mismos tres elementos colocados en fila, de izquierda a derecha" src="../../img/plantuml/multiplicidad-horizontal.svg" /></p>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>@startuml
+left to right direction
+skinparam classAttributeIconSize 0
+
+class Conductor
+class Alquiler
+class Vehiculo
+
+Conductor "1" -- "0..*" Alquiler : realiza &gt;
+Alquiler "0..*" --&gt; "1" Vehiculo
+@enduml
+</code></pre></div>
+</div>
+</div>
+</div>
+<p>Para empujar un elemento en una dirección concreta, puedes escribir la dirección <strong>dentro de la flecha</strong>: <code>Alquiler -up-&gt; Vehiculo</code>, <code>-down-&gt;</code>, <code>-left-&gt;</code> o <code>-right-&gt;</code>. Cuantos más guiones tenga la flecha (<code>---&gt;</code>), más <strong>separados</strong> quedan los dos elementos.</p>
+<h3 id="a34-clase-de-asociacion">A.3.4. Clase de asociación<a class="headerlink" href="#a34-clase-de-asociacion" title="Permanent link">&para;</a></h3>
+<p>Una clase de asociación guarda los datos de una relación muchos a muchos. Se escribe con un <strong>par de clases entre paréntesis</strong> unido con <code>..</code> a la clase intermedia.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="6:2"><input checked="checked" id="__tabbed_6_1" name="__tabbed_6" type="radio" /><input id="__tabbed_6_2" name="__tabbed_6" type="radio" /><div class="tabbed-labels"><label for="__tabbed_6_1">UML</label><label for="__tabbed_6_2">PlantUML</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p><img alt="Clase de asociación Alquiler unida con una línea discontinua a la asociación entre Conductor y Vehiculo" src="../../img/clase-asociacion.svg" /></p>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>@startuml
+skinparam classAttributeIconSize 0
+
+class Conductor {
+  - dni : String
+  - nombre : String
+}
+class Vehiculo {
+  - matricula : String
+}
+class Alquiler {
+  - dias : int
+  - fechaInicio : LocalDate
+  + getTotal() : double
+}
+
+Conductor "*" -- "*" Vehiculo
+(Conductor, Vehiculo) .. Alquiler
+@enduml
+</code></pre></div>
+</div>
+</div>
+</div>
+<h3 id="a35-ejemplo-integrado">A.3.5. Ejemplo integrado<a class="headerlink" href="#a35-ejemplo-integrado" title="Permanent link">&para;</a></h3>
+<p>Este diagrama combina varias relaciones. Léelo flecha a flecha con ayuda del catálogo: una flota agrupa vehículos, <code>Coche</code> y <code>Furgoneta</code> heredan de la clase abstracta <code>Vehiculo</code>, y <code>Alquiler</code> apunta a su vehículo e implementa una interfaz.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="7:2"><input checked="checked" id="__tabbed_7_1" name="__tabbed_7" type="radio" /><input id="__tabbed_7_2" name="__tabbed_7" type="radio" /><div class="tabbed-labels"><label for="__tabbed_7_1">UML</label><label for="__tabbed_7_2">PlantUML</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p><img alt="Flota agrupa vehículos; Coche y Furgoneta heredan de Vehiculo; Alquiler se asocia con Vehiculo e implementa Resumible" src="../../img/plantuml/integrado.svg" /></p>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>@startuml
+skinparam classAttributeIconSize 0
+
+interface Resumible
+abstract class Vehiculo {
+  - matricula : String
+}
+class Coche
+class Furgoneta
+class Flota
+class Alquiler
+
+Flota "1" o-- "0..*" Vehiculo : agrupa
+Vehiculo &lt;|-- Coche
+Vehiculo &lt;|-- Furgoneta
+Alquiler "0..*" --&gt; "1" Vehiculo
+Resumible &lt;|.. Alquiler
+@enduml
+</code></pre></div>
+</div>
+</div>
+</div>
+<h2 id="a4-objetos-y-enlaces">A.4. Objetos y enlaces<a class="headerlink" href="#a4-objetos-y-enlaces" title="Permanent link">&para;</a></h2>
+<p>Un objeto se declara con <code>object</code>. Su nombre se escribe con el formato <code>nombre : Clase</code> entre comillas, y PlantUML lo <strong>subraya</strong> automáticamente. Los atributos se escriben como <code>atributo = valor</code>. Los enlaces entre objetos usan las mismas flechas que las relaciones.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="8:2"><input checked="checked" id="__tabbed_8_1" name="__tabbed_8" type="radio" /><input id="__tabbed_8_2" name="__tabbed_8" type="radio" /><div class="tabbed-labels"><label for="__tabbed_8_1">UML</label><label for="__tabbed_8_2">PlantUML</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p><img alt="El alquiler a1 enlaza con el conductor ana y con el coche focus" src="../../img/plantuml/objetos.svg" /></p>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>@startuml
+object "ana : Conductor" as ana {
+  dni = "12345678Z"
+  nombre = "Ana"
+}
+object "a1 : Alquiler" as a1 {
+  dias = 3
+}
+object "focus : Coche" as focus {
+  matricula = "5671BCD"
+  velocidad = 60
+}
+
+a1 --&gt; ana : conductor
+a1 --&gt; focus : vehiculo
+@enduml
+</code></pre></div>
+</div>
+</div>
+</div>
+<table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Cómo se escribe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Objeto con atributos</td>
+<td><code>object "ana : Conductor" as ana { ... }</code></td>
+</tr>
+<tr>
+<td>Objeto sin atributos</td>
+<td><code>object "p1 : Prestamo" as p1</code> (sin llaves)</td>
+</tr>
+<tr>
+<td>Valor de texto</td>
+<td>Entre comillas: <code>nombre = "Ana"</code></td>
+</tr>
+<tr>
+<td>Valor numérico o lógico</td>
+<td>Sin comillas: <code>dias = 3</code>, <code>enMarcha = true</code></td>
+</tr>
+<tr>
+<td>Enlace con rol</td>
+<td><code>a1 --&gt; ana : conductor</code></td>
+</tr>
+<tr>
+<td>Enlace sin flecha</td>
+<td><code>s1 -- p1</code></td>
+</tr>
+</tbody>
+</table>
+<p>El <a href="../../capitulos/03-clases-objetos/#39-objetos-e-instanciacion">capítulo 3</a> explica qué muestra un diagrama de objetos y el <a href="../../capitulos/05-asociaciones/">capítulo 5</a> cómo se relaciona con el diagrama de clases.</p>
+<h2 id="a5-organizar-el-diagrama-y-mejorar-su-aspecto">A.5. Organizar el diagrama y mejorar su aspecto<a class="headerlink" href="#a5-organizar-el-diagrama-y-mejorar-su-aspecto" title="Permanent link">&para;</a></h2>
+<h3 id="a51-paquetes">A.5.1. Paquetes<a class="headerlink" href="#a51-paquetes" title="Permanent link">&para;</a></h3>
+<p>Un <strong>paquete</strong> agrupa elementos relacionados, por ejemplo las clases del dominio y las de persistencia. Se escribe con <code>package</code> y llaves. Las relaciones entre elementos de paquetes distintos se escriben <strong>fuera de las llaves</strong>.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="9:2"><input checked="checked" id="__tabbed_9_1" name="__tabbed_9" type="radio" /><input id="__tabbed_9_2" name="__tabbed_9" type="radio" /><div class="tabbed-labels"><label for="__tabbed_9_1">UML</label><label for="__tabbed_9_2">PlantUML</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p><img alt="Paquete dominio con Alquiler y Vehiculo; paquete persistencia con AlquilerRepositorio, que depende de Alquiler" src="../../img/plantuml/paquetes.svg" /></p>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>@startuml
+package "dominio" {
+  class Alquiler
+  class Vehiculo
+}
+package "persistencia" {
+  class AlquilerRepositorio
+}
+
+Alquiler --&gt; Vehiculo
+AlquilerRepositorio ..&gt; Alquiler
+@enduml
+</code></pre></div>
+</div>
+</div>
+</div>
+<h3 id="a52-notas-y-colores">A.5.2. Notas y colores<a class="headerlink" href="#a52-notas-y-colores" title="Permanent link">&para;</a></h3>
+<p>Una <strong>nota</strong> añade un comentario al diagrama. Se coloca junto a un elemento con <code>note left of</code>, <code>note right of</code>, <code>note top of</code> o <code>note bottom of</code>, y PlantUML la une al elemento con una línea discontinua. El <strong>color de fondo</strong> de una clase se indica tras su nombre, con un código hexadecimal precedido de <code>#</code>.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="10:2"><input checked="checked" id="__tabbed_10_1" name="__tabbed_10" type="radio" /><input id="__tabbed_10_2" name="__tabbed_10" type="radio" /><div class="tabbed-labels"><label for="__tabbed_10_1">UML</label><label for="__tabbed_10_2">PlantUML</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p><img alt="La clase Coche con fondo azul claro y una nota: solo puede acelerar si está en marcha" src="../../img/plantuml/notas.svg" /></p>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>@startuml
+skinparam classAttributeIconSize 0
+hide circle
+
+class Coche #E8EAF6 {
+  - velocidad : int
+  - enMarcha : boolean
+  + acelerar(incremento : int) : void
+}
+note right of Coche : Solo puede acelerar\nsi está en marcha.
+@enduml
+</code></pre></div>
+</div>
+</div>
+</div>
+<table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Cómo se escribe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nota de una línea</td>
+<td><code>note right of Coche : texto</code></td>
+</tr>
+<tr>
+<td>Salto de línea dentro de la nota</td>
+<td><code>\n</code></td>
+</tr>
+<tr>
+<td>Nota de varias líneas</td>
+<td><code>note right of Coche</code>, las líneas de texto y <code>end note</code> en una línea final</td>
+</tr>
+<tr>
+<td>Nota flotante unida a un elemento</td>
+<td><code>note "texto" as N1</code> y después <code>Coche .. N1</code></td>
+</tr>
+<tr>
+<td>Color de una clase</td>
+<td><code>class Coche #E8EAF6</code></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">Usa el color con sentido</p>
+<p>Un color debe <strong>significar algo</strong>: por ejemplo, un color para las clases del dominio y otro para las de persistencia. Si todas las clases llevan un color distinto, el color deja de aportar información.</p>
+</div>
+<h2 id="a6-diagramas-de-comportamiento">A.6. Diagramas de comportamiento<a class="headerlink" href="#a6-diagramas-de-comportamiento" title="Permanent link">&para;</a></h2>
+<p>Los diagramas de comportamiento de los capítulos <a href="../../capitulos/11-panorama-comportamiento/">11 a 15</a> también se escriben en PlantUML. Cada uno tiene su propia sintaxis, pero la idea es la misma: <strong>declaras los elementos y los unes con flechas</strong>. Los dibujos de este apartado son los del propio curso.</p>
+<h3 id="a61-casos-de-uso">A.6.1. Casos de uso<a class="headerlink" href="#a61-casos-de-uso" title="Permanent link">&para;</a></h3>
+<div class="tabbed-set tabbed-alternate" data-tabs="11:2"><input checked="checked" id="__tabbed_11_1" name="__tabbed_11" type="radio" /><input id="__tabbed_11_2" name="__tabbed_11" type="radio" /><div class="tabbed-labels"><label for="__tabbed_11_1">UML</label><label for="__tabbed_11_2">PlantUML</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p><img alt="Diagrama de casos de uso de la aplicación de alquiler, con los actores Cliente y Empleado" src="../../img/comportamiento/casos.png" /></p>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>@startuml
+left to right direction
+actor Cliente as C
+actor Empleado as E
+rectangle "Aplicación de alquiler" {
+  usecase "Solicitar alquiler" as S
+  usecase "Verificar disponibilidad" as V
+  usecase "Añadir conductor adicional" as A
+  usecase "Cancelar alquiler" as X
+  usecase "Registrar devolución" as D
+}
+C -- S
+C -- A
+C -- X
+E -- D
+S ..&gt; V : &lt;&lt;include&gt;&gt;
+A ..&gt; S : &lt;&lt;extend&gt;&gt;
+@enduml
+</code></pre></div>
+</div>
+</div>
+</div>
+<table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Cómo se escribe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Actor</td>
+<td><code>actor Cliente as C</code></td>
+</tr>
+<tr>
+<td>Caso de uso</td>
+<td><code>usecase "Solicitar alquiler" as S</code></td>
+</tr>
+<tr>
+<td>Frontera del sistema</td>
+<td><code>rectangle "Aplicación de alquiler" { ... }</code></td>
+</tr>
+<tr>
+<td>Actor que participa en el caso</td>
+<td><code>C -- S</code></td>
+</tr>
+<tr>
+<td>Inclusión</td>
+<td><code>S ..&gt; V : &lt;&lt;include&gt;&gt;</code></td>
+</tr>
+<tr>
+<td>Extensión</td>
+<td><code>A ..&gt; S : &lt;&lt;extend&gt;&gt;</code> (la flecha va del caso que <strong>extiende</strong> al caso base)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="a62-diagrama-de-secuencia">A.6.2. Diagrama de secuencia<a class="headerlink" href="#a62-diagrama-de-secuencia" title="Permanent link">&para;</a></h3>
+<div class="tabbed-set tabbed-alternate" data-tabs="12:2"><input checked="checked" id="__tabbed_12_1" name="__tabbed_12" type="radio" /><input id="__tabbed_12_2" name="__tabbed_12" type="radio" /><div class="tabbed-labels"><label for="__tabbed_12_1">UML</label><label for="__tabbed_12_2">PlantUML</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p><img alt="Diagrama de secuencia de la solicitud de un alquiler" src="../../img/comportamiento/secuencia.png" /></p>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>@startuml
+actor Cliente as C
+participant "pantalla : PantallaAlquiler" as P
+participant "servicio : ServicioAlquiler" as S
+participant "flota : Flota" as F
+C -&gt; P : introducirSolicitud(vehiculo, fechas)
+activate P
+P -&gt; S : solicitarAlquiler(vehiculo, fechas)
+activate S
+S -&gt; F : estaDisponible(vehiculo, fechas)
+activate F
+F --&gt; S : disponible
+deactivate F
+alt [disponible]
+  S -&gt; S : registrarAlquiler(vehiculo, fechas)
+  S --&gt; P : localizador
+  P --&gt; C : confirmación
+else [else]
+  S --&gt; P : rechazo
+  P --&gt; C : aviso de falta de disponibilidad
+end
+deactivate S
+deactivate P
+@enduml
+</code></pre></div>
+</div>
+</div>
+</div>
+<table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Cómo se escribe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Participante</td>
+<td><code>participant "servicio : ServicioAlquiler" as S</code></td>
+</tr>
+<tr>
+<td>Actor</td>
+<td><code>actor Cliente as C</code></td>
+</tr>
+<tr>
+<td>Mensaje síncrono</td>
+<td><code>P -&gt; S : solicitarAlquiler(...)</code></td>
+</tr>
+<tr>
+<td>Respuesta (línea discontinua)</td>
+<td><code>F --&gt; S : disponible</code></td>
+</tr>
+<tr>
+<td>Mensaje a sí mismo</td>
+<td><code>S -&gt; S : registrarAlquiler(...)</code></td>
+</tr>
+<tr>
+<td>Barra de activación</td>
+<td><code>activate S</code> y, al terminar, <code>deactivate S</code></td>
+</tr>
+<tr>
+<td>Alternativa</td>
+<td><code>alt [condición]</code>, <code>else [otra]</code> y <code>end</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="a63-diagrama-de-comunicacion">A.6.3. Diagrama de comunicación<a class="headerlink" href="#a63-diagrama-de-comunicacion" title="Permanent link">&para;</a></h3>
+<p>Se escribe como un diagrama de objetos: los <strong>mensajes</strong> son el texto de cada enlace, con el número de orden delante.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="13:2"><input checked="checked" id="__tabbed_13_1" name="__tabbed_13" type="radio" /><input id="__tabbed_13_2" name="__tabbed_13" type="radio" /><div class="tabbed-labels"><label for="__tabbed_13_1">UML</label><label for="__tabbed_13_2">PlantUML</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p><img alt="Diagrama de comunicación con los mensajes numerados entre cliente, pantalla, servicio y flota" src="../../img/comportamiento/comunicacion.png" /></p>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>@startuml
+left to right direction
+object "Cliente (actor)" as C
+object "pantalla : PantallaAlquiler" as P
+object "servicio : ServicioAlquiler" as S
+object "flota : Flota" as F
+C -- P : 1: introducirSolicitud(...) &gt;
+P -- S : 1.1: solicitarAlquiler(...) &gt;
+S -- F : 1.1.1: estaDisponible(...) &gt;
+S -- S : 1.1.2: registrarAlquiler(...) &gt;
+@enduml
+</code></pre></div>
+</div>
+</div>
+</div>
+<h3 id="a64-diagrama-de-actividades">A.6.4. Diagrama de actividades<a class="headerlink" href="#a64-diagrama-de-actividades" title="Permanent link">&para;</a></h3>
+<div class="tabbed-set tabbed-alternate" data-tabs="14:2"><input checked="checked" id="__tabbed_14_1" name="__tabbed_14" type="radio" /><input id="__tabbed_14_2" name="__tabbed_14" type="radio" /><div class="tabbed-labels"><label for="__tabbed_14_1">UML</label><label for="__tabbed_14_2">PlantUML</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p><img alt="Diagrama de actividades del proceso de alquiler con una bifurcación en paralelo" src="../../img/comportamiento/actividades.png" /></p>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>@startuml
+start
+:Introducir vehículo y fechas;
+:Verificar disponibilidad;
+if (¿Vehículo disponible?) then ([sí])
+  :Registrar alquiler confirmado;
+  fork
+    :Preparar documentación;
+  fork again
+    :Preparar vehículo;
+  end fork
+  :Registrar entrega;
+  stop
+else ([no])
+  :Comunicar falta de disponibilidad;
+  stop
+endif
+@enduml
+</code></pre></div>
+</div>
+</div>
+</div>
+<table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Cómo se escribe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Inicio y fin</td>
+<td><code>start</code> y <code>stop</code></td>
+</tr>
+<tr>
+<td>Acción</td>
+<td><code>:Texto de la acción;</code> (termina en punto y coma)</td>
+</tr>
+<tr>
+<td>Decisión</td>
+<td><code>if (¿pregunta?) then ([sí])</code>, <code>else ([no])</code> y <code>endif</code></td>
+</tr>
+<tr>
+<td>Actividades en paralelo</td>
+<td><code>fork</code>, <code>fork again</code> y <code>end fork</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="a65-diagrama-de-estados">A.6.5. Diagrama de estados<a class="headerlink" href="#a65-diagrama-de-estados" title="Permanent link">&para;</a></h3>
+<div class="tabbed-set tabbed-alternate" data-tabs="15:2"><input checked="checked" id="__tabbed_15_1" name="__tabbed_15" type="radio" /><input id="__tabbed_15_2" name="__tabbed_15" type="radio" /><div class="tabbed-labels"><label for="__tabbed_15_1">UML</label><label for="__tabbed_15_2">PlantUML</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p><img alt="Diagrama de estados de un alquiler: confirmado, activo, devuelto y cancelado" src="../../img/comportamiento/estados.png" /></p>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>@startuml
+state Confirmado
+state Activo
+state Devuelto
+state Cancelado
+[*] --&gt; Confirmado
+Confirmado --&gt; Activo : registrarEntrega\n[documentación y vehículo preparados]\n/ guardarFechaEntrega()
+Confirmado --&gt; Cancelado : cancelar\n/ liberarVehiculo()
+Activo --&gt; Devuelto : registrarDevolucion\n/ guardarFechaDevolucion()
+Devuelto --&gt; [*]
+Cancelado --&gt; [*]
+@enduml
+</code></pre></div>
+</div>
+</div>
+</div>
+<table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Cómo se escribe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Estado</td>
+<td><code>state Confirmado</code></td>
+</tr>
+<tr>
+<td>Estado inicial y final</td>
+<td><code>[*] --&gt; Confirmado</code> y <code>Devuelto --&gt; [*]</code></td>
+</tr>
+<tr>
+<td>Transición</td>
+<td><code>Confirmado --&gt; Activo : evento</code></td>
+</tr>
+<tr>
+<td>Evento, guarda y acción</td>
+<td><code>evento</code>, <code>[guarda]</code> y <code>/ acción</code>, cada uno en su línea con <code>\n</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="a7-exportar-y-resolver-problemas">A.7. Exportar y resolver problemas<a class="headerlink" href="#a7-exportar-y-resolver-problemas" title="Permanent link">&para;</a></h2>
+<h3 id="a71-obtener-la-imagen">A.7.1. Obtener la imagen<a class="headerlink" href="#a71-obtener-la-imagen" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Quiero…</th>
+<th>Cómo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Ver</strong> el diagrama mientras escribo</td>
+<td>En VS Code, con la extensión PlantUML, pulsa <code>Alt + D</code></td>
+</tr>
+<tr>
+<td><strong>Guardar</strong> una imagen</td>
+<td>Paleta de comandos (<code>Ctrl + Shift + P</code>) → <strong>PlantUML: Export Current Diagram</strong></td>
+</tr>
+<tr>
+<td>Imagen para un documento o una web</td>
+<td>Exporta en <strong>SVG</strong>: se ve nítido a cualquier tamaño</td>
+</tr>
+<tr>
+<td>Exportar desde la línea de comandos</td>
+<td><code>java -jar plantuml.jar -tsvg diagrama.puml</code> (cambia <code>-tsvg</code> por <code>-tpng</code> para PNG)</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Servidor de renderizado</p>
+<p>Si la extensión está configurada para usar el <strong>servidor público de PlantUML</strong>, el texto de tu diagrama se envía a ese servidor para dibujarlo. No lo uses con diagramas que contengan datos reales o confidenciales; para eso configura el renderizado local (Java y Graphviz instalados).</p>
+</div>
+<h3 id="a72-errores-frecuentes">A.7.2. Errores frecuentes<a class="headerlink" href="#a72-errores-frecuentes" title="Permanent link">&para;</a></h3>
+<p>Cuando el código tiene un error, PlantUML <strong>dibuja un aviso de error</strong> en lugar del diagrama y señala la línea del problema. Estos son los fallos más habituales:</p>
+<table>
+<thead>
+<tr>
+<th>Síntoma</th>
+<th>Causa probable</th>
+<th>Solución</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No aparece nada o sale un aviso de error</td>
+<td>Falta <code>@startuml</code> o <code>@enduml</code></td>
+<td>Comprueba que están las dos líneas</td>
+</tr>
+<tr>
+<td>La clase aparece vacía o cortada</td>
+<td>Falta una llave <code>}</code> de cierre</td>
+<td>Cuenta las <code>{</code> y las <code>}</code></td>
+</tr>
+<tr>
+<td>Un miembro sale en el compartimento equivocado</td>
+<td>Un método sin paréntesis, o un atributo con ellos</td>
+<td>Los métodos llevan <code>()</code> y los atributos no</td>
+</tr>
+<tr>
+<td>Salen iconos de colores en lugar de <code>+</code> y <code>-</code></td>
+<td>Falta la directiva de visibilidad</td>
+<td>Añade <code>skinparam classAttributeIconSize 0</code></td>
+</tr>
+<tr>
+<td>Aparece una clase que no esperabas</td>
+<td>Un nombre mal escrito en una relación</td>
+<td>Declara las clases antes y revisa las mayúsculas</td>
+</tr>
+<tr>
+<td>Error con un nombre con espacios</td>
+<td>El nombre no está entre comillas</td>
+<td><code>class "Plaza Garaje" as PlazaGaraje</code></td>
+</tr>
+<tr>
+<td>La herencia apunta al revés</td>
+<td>El triángulo está en el extremo equivocado</td>
+<td>Pon <code>&lt;&#124;</code> o <code>&#124;&gt;</code> en el lado de la clase <strong>general</strong></td>
+</tr>
+<tr>
+<td>El rombo está en la clase equivocada</td>
+<td>Rombo escrito en el extremo contrario</td>
+<td>El rombo va junto al <strong>todo</strong> (el que agrupa o contiene)</td>
+</tr>
+<tr>
+<td>El diagrama sale muy alto y estrecho</td>
+<td>Muchos elementos en vertical</td>
+<td>Prueba <code>left to right direction</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="a8-chuleta">A.8. Chuleta<a class="headerlink" href="#a8-chuleta" title="Permanent link">&para;</a></h2>
+<h3 id="estructura-y-directivas">Estructura y directivas<a class="headerlink" href="#estructura-y-directivas" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>@startuml
+skinparam classAttributeIconSize 0   ' visibilidad con + - # ~
+left to right direction              ' disposición horizontal
+hide circle                          ' sin círculo C/I junto al nombre
+' comentario de una línea
+@enduml
+</code></pre></div>
+<h3 id="elementos">Elementos<a class="headerlink" href="#elementos" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Quiero dibujar</th>
+<th>Escribo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Clase</td>
+<td><code>class Coche { ... }</code></td>
+</tr>
+<tr>
+<td>Clase abstracta</td>
+<td><code>abstract class Vehiculo</code></td>
+</tr>
+<tr>
+<td>Interfaz</td>
+<td><code>interface Resumible</code></td>
+</tr>
+<tr>
+<td>Enumeración</td>
+<td><code>enum Combustible { GASOLINA }</code></td>
+</tr>
+<tr>
+<td>Objeto</td>
+<td><code>object "ana : Conductor" as ana { ... }</code></td>
+</tr>
+<tr>
+<td>Paquete</td>
+<td><code>package "dominio" { ... }</code></td>
+</tr>
+<tr>
+<td>Nota</td>
+<td><code>note right of Coche : texto</code></td>
+</tr>
+<tr>
+<td>Nombre con espacios</td>
+<td><code>class "Plaza Garaje" as PlazaGaraje</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="miembros">Miembros<a class="headerlink" href="#miembros" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Quiero</th>
+<th>Escribo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Atributo</td>
+<td><code>- matricula : String</code></td>
+</tr>
+<tr>
+<td>Operación</td>
+<td><code>+ acelerar(incremento : int) : void</code></td>
+</tr>
+<tr>
+<td>Estático</td>
+<td><code>{static}</code></td>
+</tr>
+<tr>
+<td>Abstracto</td>
+<td><code>{abstract}</code></td>
+</tr>
+<tr>
+<td>Constructor</td>
+<td><code>+ &lt;&lt;create&gt;&gt; Coche(matricula : String)</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="relaciones">Relaciones<a class="headerlink" href="#relaciones" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Relación</th>
+<th>Escribo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Asociación</td>
+<td><code>A -- B</code></td>
+</tr>
+<tr>
+<td>Asociación navegable</td>
+<td><code>A --&gt; B</code></td>
+</tr>
+<tr>
+<td>Bidireccional</td>
+<td><code>A &lt;--&gt; B</code></td>
+</tr>
+<tr>
+<td>Agregación</td>
+<td><code>Todo o-- Parte</code></td>
+</tr>
+<tr>
+<td>Composición</td>
+<td><code>Todo *-- Parte</code></td>
+</tr>
+<tr>
+<td>Dependencia</td>
+<td><code>A ..&gt; B</code></td>
+</tr>
+<tr>
+<td>Herencia</td>
+<td><code>General &lt;&#124;-- Especifica</code></td>
+</tr>
+<tr>
+<td>Realización</td>
+<td><code>Interfaz &lt;&#124;.. Clase</code></td>
+</tr>
+<tr>
+<td>Multiplicidad y nombre</td>
+<td><code>A "1" -- "0..*" B : realiza &gt;</code></td>
+</tr>
+<tr>
+<td>Clase de asociación</td>
+<td><code>(A, B) .. C</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="resumen-del-anexo">Resumen del anexo<a class="headerlink" href="#resumen-del-anexo" title="Permanent link">&para;</a></h2>
+<ul>
+<li>PlantUML genera el dibujo a partir de un <strong>texto</strong> guardado en un archivo <code>.puml</code>, entre <code>@startuml</code> y <code>@enduml</code>.</li>
+<li>Una clase se declara con <code>class</code> y sus <strong>miembros</strong> van entre llaves, uno por línea. Los métodos llevan paréntesis y los atributos no.</li>
+<li>La visibilidad se escribe con <code>+</code>, <code>-</code>, <code>#</code> y <code>~</code>. Con <code>skinparam classAttributeIconSize 0</code> se ven como símbolos.</li>
+<li>Cada relación tiene su flecha: <code>--</code> asociación, <code>--&gt;</code> navegable, <code>o--</code> agregación, <code>*--</code> composición, <code>..&gt;</code> dependencia, <code>&lt;|--</code> herencia y <code>&lt;|..</code> realización.</li>
+<li>La <strong>multiplicidad</strong> va entre comillas junto al extremo, y el <strong>nombre</strong> tras dos puntos.</li>
+<li>Los <strong>objetos</strong> se escriben con <code>object "nombre : Clase"</code>; los <strong>paquetes</strong>, con <code>package</code>; los comentarios del diagrama, con <code>note</code>.</li>
+<li>Los diagramas de comportamiento usan elementos propios (<code>actor</code>, <code>usecase</code>, <code>participant</code>, <code>state</code>, <code>start</code>/<code>stop</code>), pero se escriben con la misma lógica.</li>
+<li>Para exportar, usa <strong>SVG</strong>. Si algo falla, revisa primero <code>@startuml</code>/<code>@enduml</code>, las llaves y los nombres.</li>
+</ul>
+<h2 id="actividades">Actividades<a class="headerlink" href="#actividades" title="Permanent link">&para;</a></h2>
+<p><strong>Actividad 1.</strong> Lee este código <strong>sin dibujarlo</strong> y responde a las preguntas.</p>
+<div class="highlight"><pre><span></span><code>@startuml
+skinparam classAttributeIconSize 0
+
+abstract class Vehiculo {
+  - matricula : String
+}
+class Coche
+class Furgoneta
+class Conductor
+class Alquiler
+
+Vehiculo &lt;|-- Coche
+Vehiculo &lt;|-- Furgoneta
+Alquiler "0..*" --&gt; "1" Vehiculo
+Alquiler "0..*" --&gt; "1" Conductor
+@enduml
+</code></pre></div>
+<ol>
+<li>¿Qué clases hay y cuál de ellas es abstracta?</li>
+<li>¿Qué relación hay entre <code>Vehiculo</code> y <code>Coche</code>? ¿Junto a qué clase se dibuja el triángulo?</li>
+<li>¿Cuántos alquileres puede tener un conductor? ¿Y cuántos conductores tiene un alquiler?</li>
+<li>¿Desde qué clase se puede navegar hasta <code>Vehiculo</code>? ¿Y desde <code>Vehiculo</code> hasta <code>Alquiler</code>?</li>
+</ol>
+<details class="success">
+<summary>Solución</summary>
+<p><img alt="Alquiler apunta a Vehiculo y a Conductor; Coche y Furgoneta heredan de Vehiculo" src="../../img/plantuml/act-interpretar.svg" /></p>
+<ol>
+<li>Hay cinco: <code>Vehiculo</code>, <code>Coche</code>, <code>Furgoneta</code>, <code>Conductor</code> y <code>Alquiler</code>. <code>Vehiculo</code> es abstracta (<code>abstract class</code>) y se dibuja en cursiva.</li>
+<li>Una <strong>generalización</strong>: <code>Coche</code> hereda de <code>Vehiculo</code>. El triángulo queda junto a <code>Vehiculo</code>, la clase general.</li>
+<li>Un conductor puede tener <strong>cero o muchos</strong> alquileres (<code>0..*</code>, junto a <code>Alquiler</code>); un alquiler tiene <strong>exactamente un</strong> conductor (<code>1</code>).</li>
+<li>Se navega <strong>desde <code>Alquiler</code></strong>, porque las flechas salen de esa clase. Desde <code>Vehiculo</code> <strong>no</strong> se puede llegar a sus alquileres, porque la navegabilidad es unidireccional.</li>
+</ol>
+</details>
+<p><strong>Actividad 2.</strong> Escribe el código PlantUML que corresponde a esta descripción:</p>
+<ul>
+<li>Un conductor realiza de cero a muchos alquileres. Solo el conductor conoce sus alquileres.</li>
+<li>Un alquiler incluye de cero a muchos extras (silla infantil, GPS…). Si se elimina el alquiler, se eliminan sus extras.</li>
+<li>La clase <code>Recepcion</code> crea objetos <code>Alquiler</code>, pero no los guarda como atributo.</li>
+</ul>
+<details class="success">
+<summary>Solución</summary>
+<div class="tabbed-set tabbed-alternate" data-tabs="16:2"><input checked="checked" id="__tabbed_16_1" name="__tabbed_16" type="radio" /><input id="__tabbed_16_2" name="__tabbed_16" type="radio" /><div class="tabbed-labels"><label for="__tabbed_16_1">UML</label><label for="__tabbed_16_2">PlantUML</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p><img alt="Conductor apunta a Alquiler; Alquiler contiene Extra con un rombo relleno; Recepcion depende de Alquiler" src="../../img/plantuml/act-escribir.svg" /></p>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>@startuml
+class Conductor
+class Alquiler
+class Extra
+class Recepcion
+
+Conductor "1" --&gt; "0..*" Alquiler
+Alquiler "1" *-- "0..*" Extra : incluye
+Recepcion ..&gt; Alquiler : &lt;&lt;instantiate&gt;&gt;
+@enduml
+</code></pre></div>
+</div>
+</div>
+</div>
+<p>Tres decisiones: la flecha <code>--&gt;</code> indica que solo el conductor conoce sus alquileres; el rombo relleno (<code>*--</code>) indica que los extras <strong>no existen sin el alquiler</strong> (composición); y la dependencia <code>..&gt;</code> expresa que <code>Recepcion</code> solo usa <code>Alquiler</code> de forma puntual.</p>
+</details>
+<p><strong>Actividad 3.</strong> Este código tiene <strong>cuatro errores</strong> (de sintaxis o de notación). Localízalos y escribe la versión correcta.</p>
+<div class="highlight"><pre><span></span><code>@startuml
+skinparam classAttributeIconSize 0
+
+abstract class Vehiculo {
+  - matricula String
+  + {abstract} calcularTarifaDiaria() : double
+
+class Coche
+class Plaza Garaje
+class Conductor
+class Alquiler
+
+Coche --&gt; Vehiculo
+Conductor "1" -- "0..*" Alquiler : realiza
+@enduml
+</code></pre></div>
+<details class="success">
+<summary>Solución</summary>
+<ol>
+<li><code>- matricula String</code>: falta el <code>:</code> entre el nombre y el tipo (<code>- matricula : String</code>).</li>
+<li>La clase <code>Vehiculo</code> <strong>no cierra la llave</strong> <code>}</code>.</li>
+<li><code>class Plaza Garaje</code>: un nombre con espacios necesita comillas y alias (<code>class "Plaza Garaje" as PlazaGaraje</code>).</li>
+<li><code>Coche --&gt; Vehiculo</code> dibuja una asociación navegable, no una herencia. Debe ser <code>Vehiculo &lt;|-- Coche</code>.</li>
+</ol>
+<div class="tabbed-set tabbed-alternate" data-tabs="17:2"><input checked="checked" id="__tabbed_17_1" name="__tabbed_17" type="radio" /><input id="__tabbed_17_2" name="__tabbed_17" type="radio" /><div class="tabbed-labels"><label for="__tabbed_17_1">UML</label><label for="__tabbed_17_2">PlantUML</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p><img alt="Resultado correcto: Coche hereda de Vehiculo, Plaza Garaje aparece como clase independiente y Conductor realiza Alquiler" src="../../img/plantuml/act-errores.svg" /></p>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>@startuml
+skinparam classAttributeIconSize 0
+
+abstract class Vehiculo {
+  - matricula : String
+  + {abstract} calcularTarifaDiaria() : double
+}
+class Coche
+class "Plaza Garaje" as PlazaGaraje
+class Conductor
+class Alquiler
+
+Vehiculo &lt;|-- Coche
+Conductor "1" -- "0..*" Alquiler : realiza
+@enduml
+</code></pre></div>
+</div>
+</div>
+</div>
+</details>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      UML · Entornos de Desarrollo
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "navigation.indexes", "navigation.expand", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>
