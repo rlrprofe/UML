@@ -25,6 +25,6 @@ Si prefieres desplegar a mano: `python -m mkdocs gh-deploy --force`.
 docs/
   index.md        Portada y recorrido
   capitulos/      Capítulos del curso
-  anexos/         Glosario y mapa mental de notación
+  anexos/         Anexo A: guía de sintaxis de PlantUML
   img/            Imágenes y diagramas SVG
 ```

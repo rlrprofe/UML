@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 410" width="870" height="410" role="img" aria-labelledby="t d">
+<title id="t">Ejemplo integrado de relaciones</title>
+<desc id="d">Flota agrupa vehículos (agregación); Coche y Furgoneta heredan de la clase abstracta Vehiculo; Alquiler se asocia con Vehiculo e implementa la interfaz Resumible.</desc>
+<g font-family="Roboto, 'Segoe UI', Helvetica, Arial, sans-serif">
+<rect width="870" height="410" rx="6" fill="#ffffff"/>
+<rect x="20" y="170" width="130" height="44" rx="4" fill="#f3e5f5" stroke="#8e24aa" stroke-width="2"/>
+<text x="85" y="198" font-size="17" fill="#1b1b1f" text-anchor="middle" font-weight="700">Flota</text>
+<rect x="340" y="170" width="190" height="86" rx="4" fill="#e8eaf6" stroke="#3949ab" stroke-width="2"/>
+<text x="435" y="198" font-size="17" fill="#1b1b1f" text-anchor="middle" font-style="italic" font-weight="700">Vehiculo</text>
+<line x1="340" y1="214" x2="530" y2="214" stroke="#3949ab" stroke-width="2"/>
+<text x="354" y="240" font-size="15" fill="#1b1b1f">- matricula : String</text>
+<rect x="720" y="170" width="130" height="44" rx="4" fill="#e0f2f1" stroke="#00897b" stroke-width="2"/>
+<text x="785" y="198" font-size="17" fill="#1b1b1f" text-anchor="middle" font-weight="700">Alquiler</text>
+<rect x="720" y="20" width="130" height="60" rx="4" fill="#fff3e0" stroke="#e65100" stroke-width="2"/>
+<text x="785" y="42" font-size="13" fill="#1b1b1f" text-anchor="middle">«interface»</text>
+<text x="785" y="64" font-size="17" fill="#1b1b1f" text-anchor="middle" font-weight="700">Resumible</text>
+<rect x="281" y="346" width="130" height="44" rx="4" fill="#e8eaf6" stroke="#3949ab" stroke-width="2"/>
+<text x="346" y="374" font-size="17" fill="#1b1b1f" text-anchor="middle" font-weight="700">Coche</text>
+<rect x="459" y="346" width="130" height="44" rx="4" fill="#e8eaf6" stroke="#3949ab" stroke-width="2"/>
+<text x="524" y="374" font-size="17" fill="#1b1b1f" text-anchor="middle" font-weight="700">Furgoneta</text>
+<line x1="172" y1="192" x2="340" y2="192" stroke="#455a64" stroke-width="2.5"/>
+<polygon points="150,192 161,203 172,192 161,181" fill="#ffffff" stroke="#455a64" stroke-width="2.5"/>
+<text x="178" y="182" font-size="14" fill="#455a64" text-anchor="start">1</text>
+<text x="328" y="182" font-size="14" fill="#455a64" text-anchor="end">0..*</text>
+<text x="253" y="214" font-size="14" fill="#455a64" text-anchor="middle" font-style="italic">agrupa</text>
+<line x1="720" y1="192" x2="530" y2="192" stroke="#455a64" stroke-width="2.5"/>
+<line x1="530" y1="192" x2="541.7" y2="197.7" stroke="#455a64" stroke-width="2.5"/>
+<line x1="530" y1="192" x2="541.7" y2="186.3" stroke="#455a64" stroke-width="2.5"/>
+<text x="708" y="182" font-size="14" fill="#455a64" text-anchor="end">0..*</text>
+<text x="552" y="182" font-size="14" fill="#455a64" text-anchor="start">1</text>
+<line x1="401.6" y1="269" x2="346" y2="346" stroke="#455a64" stroke-width="2.5"/>
+<polygon points="411,256 408.8,274.1 394.5,263.8" fill="#ffffff" stroke="#455a64" stroke-width="2.5"/>
+<line x1="468.4" y1="269" x2="524" y2="346" stroke="#455a64" stroke-width="2.5"/>
+<polygon points="459,256 475.5,263.8 461.2,274.1" fill="#ffffff" stroke="#455a64" stroke-width="2.5"/>
+<line x1="785" y1="96" x2="785" y2="170" stroke="#455a64" stroke-width="2.5" stroke-dasharray="7 5"/>
+<polygon points="785,80 793.8,96 776.2,96" fill="#ffffff" stroke="#455a64" stroke-width="2.5"/>
+</g></svg>

@@ -64,3 +64,5 @@ nav:
       - "4. Atributos, operaciones y tipos": capitulos/04-atributos-operaciones.md
       - "5. Asociaciones": capitulos/05-asociaciones.md
       - "6. Agregación, composición y dependencia": capitulos/06-agregacion-composicion-dependencia.md
+  - "Anexos":
+      - "A. Guía de sintaxis de PlantUML": anexos/plantuml.md

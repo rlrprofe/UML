@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 152" width="980" height="152" role="img" aria-labelledby="t d">
+<title id="t">Diagrama de objetos con enlaces</title>
+<desc id="d">El alquiler a1 enlaza con el conductor ana (rol conductor) y con el coche focus (rol vehiculo).</desc>
+<g font-family="Roboto, 'Segoe UI', Helvetica, Arial, sans-serif">
+<rect width="980" height="152" rx="6" fill="#ffffff"/>
+<rect x="20" y="20" width="200" height="112" rx="4" fill="#e8eaf6" stroke="#3949ab" stroke-width="2"/>
+<text x="120" y="48" font-size="17" font-weight="700" fill="#1b1b1f" text-anchor="middle" text-decoration="underline">ana : Conductor</text>
+<line x1="20" y1="64" x2="220" y2="64" stroke="#3949ab" stroke-width="2"/>
+<text x="34" y="90" font-size="15" fill="#1b1b1f">dni = <tspan font-weight="700">"12345678Z"</tspan></text>
+<text x="34" y="116" font-size="15" fill="#1b1b1f">nombre = <tspan font-weight="700">"Ana"</tspan></text>
+<rect x="410" y="20" width="160" height="86" rx="4" fill="#e0f2f1" stroke="#00897b" stroke-width="2"/>
+<text x="490" y="48" font-size="17" font-weight="700" fill="#1b1b1f" text-anchor="middle" text-decoration="underline">a1 : Alquiler</text>
+<line x1="410" y1="64" x2="570" y2="64" stroke="#00897b" stroke-width="2"/>
+<text x="424" y="90" font-size="15" fill="#1b1b1f">dias = <tspan font-weight="700">3</tspan></text>
+<rect x="760" y="20" width="200" height="112" rx="4" fill="#fff3e0" stroke="#e65100" stroke-width="2"/>
+<text x="860" y="48" font-size="17" font-weight="700" fill="#1b1b1f" text-anchor="middle" text-decoration="underline">focus : Coche</text>
+<line x1="760" y1="64" x2="960" y2="64" stroke="#e65100" stroke-width="2"/>
+<text x="774" y="90" font-size="15" fill="#1b1b1f">matricula = <tspan font-weight="700">"5671BCD"</tspan></text>
+<text x="774" y="116" font-size="15" fill="#1b1b1f">velocidad = <tspan font-weight="700">60</tspan></text>
+<line x1="410" y1="63" x2="220" y2="63" stroke="#455a64" stroke-width="2.5"/>
+<line x1="220" y1="63" x2="231.7" y2="68.7" stroke="#455a64" stroke-width="2.5"/>
+<line x1="220" y1="63" x2="231.7" y2="57.3" stroke="#455a64" stroke-width="2.5"/>
+<text x="315" y="53" font-size="13" fill="#455a64" text-anchor="middle" font-style="italic">conductor</text>
+<line x1="570" y1="63" x2="760" y2="63" stroke="#455a64" stroke-width="2.5"/>
+<line x1="760" y1="63" x2="748.3" y2="57.3" stroke="#455a64" stroke-width="2.5"/>
+<line x1="760" y1="63" x2="748.3" y2="68.7" stroke="#455a64" stroke-width="2.5"/>
+<text x="665" y="53" font-size="13" fill="#455a64" text-anchor="middle" font-style="italic">vehiculo</text>
+</g></svg>
